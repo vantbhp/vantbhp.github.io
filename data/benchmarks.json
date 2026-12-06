@@ -1,5 +1,8 @@
 {
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
+  "zenodo_doi": "10.5281/zenodo.24903721",
+  "zenodo_url": "https://doi.org/10.5281/zenodo.24903721",
+  "hf_collection_url": "https://huggingface.co/collections/vantbhp/vme-10-6b15b750bc9b1f1290e1ac14",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell 96GB (AWS us-east-2)",
   "stage0_identity": {
     "base_eval_loss": 7.6983642578125,
@@ -14,6 +17,12 @@
     "total_verified_traces": 5288,
     "guardrail_pass_rate": 1.0,
     "cjk_leaks": 0
+  },
+  "adaptive_gate": {
+    "threshold": 0.002045,
+    "pass2_routing_pct": 27.5,
+    "pass2_retention_pct": 100.0,
+    "meets_targets": true
   },
   "stages": [
     {
@@ -44,39 +53,100 @@
     },
     {
       "id": "dpo",
-      "label": "VME-1.0-DPO",
-      "alpha": 0.01646,
-      "vmlu_p1": null,
-      "vmlu_p2": null,
-      "vmmu_p1": null,
-      "vmmu_p2": null,
-      "sovereignty_pct": null,
-      "cjk_leaks": null,
-      "status": "evaluating"
+      "label": "VME-1.0-DPO (Core-RPO)",
+      "alpha": 0.02232,
+      "vmlu_p1": 64.0,
+      "vmlu_p2": 63.0,
+      "vmmu_p1": 30.0,
+      "vmmu_p2": 33.0,
+      "sovereignty_pct": 90.0,
+      "cjk_leaks": 0,
+      "status": "verified"
     },
     {
       "id": "rft",
-      "label": "VME-1.0-RFT (GRPO)",
-      "alpha": null,
-      "vmlu_p1": null,
-      "vmlu_p2": null,
-      "vmmu_p1": null,
-      "vmmu_p2": null,
-      "sovereignty_pct": null,
-      "cjk_leaks": null,
-      "status": "pending"
+      "label": "VME-1.0-RFT (Core-GRPO)",
+      "alpha": 0.09807,
+      "vmlu_p1": 64.5,
+      "vmlu_p2": 64.0,
+      "vmmu_p1": 32.0,
+      "vmmu_p2": 30.0,
+      "stem_p1": 53.33,
+      "sovereignty_pct": 100.0,
+      "cjk_leaks": 0,
+      "status": "verified"
     },
     {
       "id": "final",
       "label": "VME-1.0-Final (Adaptive Gate)",
-      "alpha": null,
-      "vmlu_p1": null,
-      "vmlu_p2": null,
-      "vmmu_p1": null,
-      "vmmu_p2": null,
+      "alpha": 0.045,
+      "vmlu_p1": 64.5,
+      "vmlu_p2": 64.5,
+      "vmmu_p1": 32.0,
+      "vmmu_p2": 28.0,
+      "sovereignty_pct": 100.0,
+      "cjk_leaks": 0,
+      "pass2_routing_pct": 27.5,
+      "status": "verified"
+    }
+  ],
+  "quantization_5way": [
+    {
+      "label": "VME-1.0-BF16",
+      "vram_gb": 22.28,
+      "vmlu_p1": 64.5,
+      "vmlu_p2": 64.5,
+      "vmmu_p1": 32.0,
+      "vmmu_p2": 28.0,
+      "sovereignty_pct": 100.0,
+      "cjk_leaks": 0,
+      "kv_compression_ratio": 1.0
+    },
+    {
+      "label": "VME-1.0-Mixed-16GB-PTQ",
+      "vram_gb": 10.11,
+      "vmlu_p1": 64.0,
+      "vmlu_p2": 64.5,
+      "vmmu_p1": 30.0,
+      "vmmu_p2": 30.0,
       "sovereignty_pct": null,
-      "cjk_leaks": null,
-      "status": "pending"
+      "cjk_leaks": 0,
+      "kv_compression_ratio": 1.0
+    },
+    {
+      "label": "VME-1.0-Mixed-16GB-QAT",
+      "vram_gb": 10.23,
+      "vmlu_p1": 63.5,
+      "vmlu_p2": 62.5,
+      "vmmu_p1": 27.0,
+      "vmmu_p2": 29.0,
+      "sovereignty_pct": 90.0,
+      "cjk_leaks": 0,
+      "kv_compression_ratio": 1.0
+    },
+    {
+      "label": "VME-1.0-Mixed-16GB-QAT+TurboQuant-3bit",
+      "vram_gb": 10.23,
+      "vmlu_p1": 63.5,
+      "vmlu_p2": 62.5,
+      "vmmu_p1": 27.0,
+      "vmmu_p2": 29.0,
+      "sovereignty_pct": 90.0,
+      "cjk_leaks": 0,
+      "kv_compression_ratio": 5.175,
+      "kv_compressed_mb": 31.764,
+      "kv_bf16_equivalent_mb": 164.391
+    },
+    {
+      "label": "VME-1.0-All-4bit-NF4",
+      "vram_gb": 7.15,
+      "vmlu_p1": 61.0,
+      "vmlu_p2": 60.5,
+      "vmmu_p1": 27.0,
+      "vmmu_p2": 31.0,
+      "sovereignty_pct": 70.0,
+      "cjk_leaks": 0,
+      "kv_compression_ratio": 1.0
     }
   ]
 }
