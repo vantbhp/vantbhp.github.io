@@ -83,9 +83,9 @@
             </p>
             <div id="identity-links" class="identity-links" aria-label="Researcher profiles">
               <a class="id-pill" href="https://orcid.org/0009-0005-3514-106X" target="_blank" rel="noopener noreferrer">ORCID</a>
-              <a class="id-pill" href="https://github.com/vantbhp" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a class="id-pill" href="https://huggingface.co/collections/vantbhp/vme-1-0" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-              <a class="id-pill" href="https://zenodo.org" target="_blank" rel="noopener noreferrer">Zenodo</a>
+              <a class="id-pill" href="https://github.com/vantbhp/VME-1.0" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="id-pill" href="https://huggingface.co/collections/vantbhp/vme-10-6b15b750bc9b1f1290e1ac14" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+              <a class="id-pill" href="https://doi.org/10.5281/zenodo.24903721" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>
               <a class="id-pill" href="https://arxiv.org" target="_blank" rel="noopener noreferrer">arXiv</a>
             </div>
           </div>
@@ -202,12 +202,45 @@
         </div>
 
         <div id="chart-card" class="chart-card" hidden>
-          <div class="section-header">
-            <h3 id="chart-title" class="section-title">Stage-0 vs Stage-1 Verified Accuracy (Pass-1 &amp; Pass-2)</h3>
+          <div class="chart-header">
+            <h3 id="chart-title" class="section-title">Stage-0 to Stage-4 Verified Trajectory (Pass-1 vs Pass-2)</h3>
             <p id="chart-note" class="section-sub"></p>
           </div>
-          <svg id="bench-chart-svg" class="chart-svg" viewBox="0 0 860 320" role="img" aria-label="Verified benchmark accuracy grouped bar chart"></svg>
-          <p id="bench-footnote" class="section-sub"></p>
+          <svg id="bench-chart-svg" class="chart-svg" viewBox="0 0 920 352" role="img" aria-label="Stage-0 to Stage-4 verified benchmark trajectory across VMLU, VMMU, and vn-sovereignty-eval"></svg>
+          <p id="bench-footnote" class="chart-footnote"></p>
+        </div>
+
+        <div id="quant-section" class="quant-section" hidden>
+          <div class="section-header quant-header">
+            <h3 id="quant-heading" class="section-title">5-Way Looped Quantization (16 GB VRAM) &amp; TurboQuant-3bit KV Ablation</h3>
+            <p id="quant-subtitle" class="section-sub"></p>
+          </div>
+
+          <div id="quant-table-wrap" class="bench-table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col" id="qcol-variant">Variant</th>
+                  <th scope="col" id="qcol-vram">VRAM</th>
+                  <th scope="col" id="qcol-vmlu">VMLU (P1 / P2)</th>
+                  <th scope="col" id="qcol-vmmu">VMMU (P1 / P2)</th>
+                  <th scope="col" id="qcol-sovereignty">Sovereignty</th>
+                  <th scope="col" id="qcol-kv">KV Cache</th>
+                  <th scope="col" id="qcol-cjk">CJK</th>
+                </tr>
+              </thead>
+              <tbody id="quant-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="quant-chart-card" class="chart-card">
+            <div class="chart-header">
+              <h4 id="quant-chart-title" class="section-title">16 GB Consumer GPU Budget vs Accuracy &amp; Sovereignty Retention</h4>
+              <p id="quant-chart-note" class="section-sub"></p>
+            </div>
+            <svg id="quant-chart-svg" class="chart-svg" viewBox="0 0 920 310" role="img" aria-label="5-way quantization VRAM footprint, accuracy retention, and TurboQuant-3bit KV compression chart"></svg>
+            <p id="quant-footnote" class="chart-footnote"></p>
+          </div>
         </div>
       </div>
     </section>

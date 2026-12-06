@@ -3,7 +3,7 @@
   "zenodo_doi": "10.5281/zenodo.24903721",
   "zenodo_url": "https://doi.org/10.5281/zenodo.24903721",
   "hf_collection_url": "https://huggingface.co/collections/vantbhp/vme-10-6b15b750bc9b1f1290e1ac14",
-  "hardware": "1x NVIDIA RTX PRO 6000 Blackwell 96GB (AWS us-east-2)",
+  "hardware": "AWS EC2 g7e.4xlarge · 1× NVIDIA RTX PRO 6000 Blackwell 96GB (us-east-2)",
   "stage0_identity": {
     "base_eval_loss": 7.6983642578125,
     "vme_init_eval_loss": 7.6983642578125,
@@ -110,7 +110,7 @@
       "vmmu_p1": 30.0,
       "vmmu_p2": 30.0,
       "sovereignty_pct": null,
-      "cjk_leaks": 0,
+      "cjk_leaks": null,
       "kv_compression_ratio": 1.0
     },
     {
@@ -131,7 +131,7 @@
       "vmlu_p2": 62.5,
       "vmmu_p1": 27.0,
       "vmmu_p2": 29.0,
-      "sovereignty_pct": 90.0,
+      "sovereignty_pct": null,
       "cjk_leaks": 0,
       "kv_compression_ratio": 5.175,
       "kv_compressed_mb": 31.764,

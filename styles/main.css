@@ -559,7 +559,7 @@ pre,
 }
 
 .bench-table th {
-  padding: 10px 14px;
+  padding: 10px 10px;
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--ink-secondary);
@@ -569,7 +569,8 @@ pre,
 }
 
 .bench-table td {
-  padding: 11px 14px;
+  padding: 10px 10px;
+  font-size: var(--fs-sm);
   color: var(--ink-primary);
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
@@ -626,8 +627,19 @@ pre,
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 18px 20px;
+  padding: 20px 22px 18px;
   box-shadow: var(--shadow-hairline);
+}
+
+.chart-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.chart-header .section-title {
+  font-size: 16.5px;
 }
 
 .chart-svg {
@@ -635,6 +647,49 @@ pre,
   width: 100%;
   height: auto;
   font-family: var(--font-sans);
+  overflow: visible;
+}
+
+.chart-footnote {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.quant-section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.quant-header {
+  margin-bottom: 14px;
+}
+
+.kv-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--accent-emerald);
+  background-color: var(--accent-emerald-soft);
+  border: 1px solid var(--accent-emerald-border);
+  white-space: nowrap;
+}
+
+.vram-over {
+  color: var(--accent-vermilion);
+  font-weight: 600;
+}
+
+.vram-fit {
+  color: var(--accent-emerald);
+  font-weight: 600;
 }
 
 /* ==========================================================================

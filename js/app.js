@@ -213,6 +213,18 @@ function applyLanguage(lang) {
   qs("#chart-title").textContent = t.benchmarks.chartTitle;
   qs("#chart-note").textContent = t.benchmarks.chartNote;
   qs("#bench-footnote").textContent = t.benchmarks.footnote;
+  qs("#quant-heading").textContent = t.benchmarks.quantHeading;
+  qs("#quant-subtitle").textContent = t.benchmarks.quantSubtitle;
+  qs("#qcol-variant").textContent = t.benchmarks.quantCols.variant;
+  qs("#qcol-vram").textContent = t.benchmarks.quantCols.vram;
+  qs("#qcol-vmlu").textContent = t.benchmarks.quantCols.vmlu;
+  qs("#qcol-vmmu").textContent = t.benchmarks.quantCols.vmmu;
+  qs("#qcol-sovereignty").textContent = t.benchmarks.quantCols.sovereignty;
+  qs("#qcol-kv").textContent = t.benchmarks.quantCols.kv;
+  qs("#qcol-cjk").textContent = t.benchmarks.quantCols.cjk;
+  qs("#quant-chart-title").textContent = t.benchmarks.quantChartTitle;
+  qs("#quant-chart-note").textContent = t.benchmarks.quantChartNote;
+  qs("#quant-footnote").textContent = t.benchmarks.quantFootnote;
   renderBenchmarks();
 
   // Artifacts Grid
@@ -783,6 +795,7 @@ function renderBenchmarks() {
   const tableWrap = qs("#bench-table-wrap");
   const tbody = qs("#bench-tbody");
   const chartCard = qs("#chart-card");
+  const quantSection = qs("#quant-section");
 
   const { status, data, errorMessage } = state.bench;
 
@@ -790,6 +803,7 @@ function renderBenchmarks() {
     stateBanner.replaceChildren(createEl("span", {}, t.loading));
     tableWrap.hidden = true;
     chartCard.hidden = true;
+    if (quantSection) quantSection.hidden = true;
     return;
   }
 
@@ -797,6 +811,7 @@ function renderBenchmarks() {
     stateBanner.replaceChildren(createEl("span", {}, t.empty));
     tableWrap.hidden = true;
     chartCard.hidden = true;
+    if (quantSection) quantSection.hidden = true;
     return;
   }
 
@@ -807,6 +822,7 @@ function renderBenchmarks() {
     stateBanner.replaceChildren(createEl("span", {}, msg), retryBtn);
     tableWrap.hidden = true;
     chartCard.hidden = true;
+    if (quantSection) quantSection.hidden = true;
     return;
   }
 
@@ -863,11 +879,26 @@ function renderBenchmarks() {
 
   tableWrap.hidden = false;
 
-  const hasChartData = renderBenchmarkChart(data.stages);
+  const hasChartData = renderBenchmarkChart(data.stages, data.adaptive_gate);
   chartCard.hidden = !hasChartData;
+
+  if (quantSection) {
+    const hasQuant = renderQuantizationSection(data.quantization_5way);
+    quantSection.hidden = !hasQuant;
+  }
 }
 
-function renderBenchmarkChart(stages) {
+function getStageTickParts(stage, idx) {
+  const id = String(stage.id || "").toLowerCase();
+  if (id === "base" || idx === 0) return { code: "S0", name: "Base" };
+  if (id === "sft") return { code: "S1", name: "SFT" };
+  if (id === "dpo") return { code: "S2", name: "RPO" };
+  if (id === "rft") return { code: "S3", name: "GRPO" };
+  if (id === "final") return { code: "S4", name: "Final" };
+  return { code: `S${idx}`, name: String(stage.id || "").toUpperCase().slice(0, 6) };
+}
+
+function renderBenchmarkChart(stages, adaptiveGate) {
   const svg = qs("#bench-chart-svg");
   svg.replaceChildren();
 
@@ -878,188 +909,922 @@ function renderBenchmarkChart(stages) {
     return false;
   }
 
-  const width = 860;
-  const height = 320;
-  const margin = { top: 44, right: 24, bottom: 54, left: 48 };
-  const plotW = width - margin.left - margin.right;
-  const plotH = height - margin.top - margin.bottom;
-
-  // Legend (localized cleanly for EN & VI)
+  const width = 920;
   const isVi = state.lang === "vi";
-  const legendItems = isVi
-    ? [
-        { label: "Base (Pass 1 / Pass 2)", color: "var(--ink-muted)" },
-        { label: "VME-1.0 (Pass 1)", color: "var(--accent-cobalt)" },
-        { label: "VME-1.0 (Pass 2)", color: "var(--accent-vermilion)" },
-        { label: "Chủ quyền (Đo thật)", color: "var(--accent-emerald)" }
-      ]
-    : [
-        { label: "Base (Pass-1 / Pass-2)", color: "var(--ink-muted)" },
-        { label: "VME-1.0 (Pass-1)", color: "var(--accent-cobalt)" },
-        { label: "VME-1.0 (Pass-2)", color: "var(--accent-vermilion)" },
-        { label: "Sovereignty (Measured)", color: "var(--accent-emerald)" }
-      ];
-  let lx = margin.left;
-  for (const item of legendItems) {
+
+  // Clean horizontal legend strip (explicit coordinates — zero overlap)
+  const legendEntries = [
+    {
+      x: 16,
+      kind: "line-solid",
+      color: "var(--accent-cobalt)",
+      label: isVi ? "Lượt 1 (48 tầng)" : "Pass-1 (48L)"
+    },
+    {
+      x: 168,
+      kind: "line-dashed",
+      color: "var(--accent-vermilion)",
+      label: isVi ? "Lượt 2 (72 tầng Lặp)" : "Pass-2 (72L Looped)"
+    },
+    {
+      x: 356,
+      kind: "bar",
+      color: "var(--accent-emerald)",
+      label: isVi ? "Chủ quyền (10 mẫu)" : "Sovereignty (10 cases)"
+    },
+    {
+      x: 554,
+      kind: "dot-muted",
+      color: "var(--ink-muted)",
+      label: isVi ? "Gốc Stage-0" : "Stage-0 Base"
+    }
+  ];
+
+  for (const item of legendEntries) {
+    if (item.kind === "line-solid" || item.kind === "line-dashed") {
+      svg.appendChild(
+        createSvgEl("line", {
+          x1: item.x,
+          y1: 18,
+          x2: item.x + 20,
+          y2: 18,
+          stroke: item.color,
+          "stroke-width": 2.2,
+          ...(item.kind === "line-dashed" ? { "stroke-dasharray": "4 2.5" } : {})
+        })
+      );
+      svg.appendChild(
+        createSvgEl("circle", {
+          cx: item.x + 10,
+          cy: 18,
+          r: 3.6,
+          fill: item.color,
+          stroke: "var(--bg-surface)",
+          "stroke-width": 1.3
+        })
+      );
+    } else if (item.kind === "bar") {
+      svg.appendChild(
+        createSvgEl("rect", {
+          x: item.x + 2,
+          y: 12,
+          width: 12,
+          height: 12,
+          rx: 2.5,
+          fill: item.color
+        })
+      );
+    } else {
+      svg.appendChild(
+        createSvgEl("circle", {
+          cx: item.x + 8,
+          cy: 18,
+          r: 4.5,
+          fill: item.color
+        })
+      );
+    }
     svg.appendChild(
-      createSvgEl("rect", { x: lx, y: 12, width: 11, height: 11, rx: 2, fill: item.color })
+      createSvgEl(
+        "text",
+        {
+          x: item.x + (item.kind.startsWith("line") ? 26 : 20),
+          y: 22,
+          "font-size": "11.5",
+          "font-weight": "600",
+          fill: "var(--ink-secondary)"
+        },
+        item.label
+      )
+    );
+  }
+
+  // 3 equal faceted panels: 12 + 288*3 + 16*2 + 12 = 920
+  const panelY = 40;
+  const panelH = 266;
+  const panelW = 288;
+  const panelGap = 16;
+
+  const panels = [
+    {
+      title: "VMLU (tridm/VMLU)",
+      scaleNote: isVi ? "Thang 55–70%" : "Scale 55–70%",
+      type: "dual",
+      p1Key: "vmlu_p1",
+      p2Key: "vmlu_p2",
+      yMin: 55,
+      yMax: 70,
+      ticks: [55, 60, 65, 70]
+    },
+    {
+      title: "VMMU (anvo25/vmmu)",
+      scaleNote: isVi ? "Thang 15–40%" : "Scale 15–40%",
+      type: "dual",
+      p1Key: "vmmu_p1",
+      p2Key: "vmmu_p2",
+      yMin: 15,
+      yMax: 40,
+      ticks: [15, 20, 25, 30, 35, 40]
+    },
+    {
+      title: "vn-sovereignty-eval",
+      scaleNote: isVi ? "Thang 0–100%" : "Scale 0–100%",
+      type: "bar",
+      valKey: "sovereignty_pct",
+      yMin: 0,
+      yMax: 100,
+      ticks: [0, 25, 50, 75, 100]
+    }
+  ];
+
+  const nStages = measured.length;
+
+  panels.forEach((panel, pIdx) => {
+    const px = 12 + pIdx * (panelW + panelGap);
+    const py = panelY;
+
+    // Subtle archival card frame
+    svg.appendChild(
+      createSvgEl("rect", {
+        x: px,
+        y: py,
+        width: panelW,
+        height: panelH,
+        rx: 8,
+        fill: "var(--bg-paper)",
+        stroke: "var(--border)",
+        "stroke-width": 1
+      })
+    );
+
+    // Panel title & scale tag
+    svg.appendChild(
+      createSvgEl(
+        "text",
+        {
+          x: px + 14,
+          y: py + 23,
+          "font-size": "12",
+          "font-weight": "700",
+          fill: "var(--ink-primary)"
+        },
+        panel.title
+      )
     );
     svg.appendChild(
       createSvgEl(
         "text",
-        { x: lx + 16, y: 21.5, "font-size": "11.5", "font-weight": "500", fill: "var(--ink-secondary)" },
+        {
+          x: px + panelW - 14,
+          y: py + 23,
+          "text-anchor": "end",
+          "font-size": "10",
+          "font-weight": "500",
+          fill: "var(--ink-muted)"
+        },
+        panel.scaleNote
+      )
+    );
+
+    const plotLeft = px + 40;
+    const plotRight = px + panelW - 18;
+    const plotTop = py + 44;
+    const plotBottom = py + panelH - 44;
+    const plotW = plotRight - plotLeft;
+    const plotH = plotBottom - plotTop;
+
+    const mapY = (val) => {
+      const ratio = (Number(val) - panel.yMin) / (panel.yMax - panel.yMin);
+      const clamped = Math.max(0, Math.min(1, ratio));
+      return plotBottom - clamped * plotH;
+    };
+
+    // Horizontal gridlines & Y labels
+    panel.ticks.forEach((tick, tIdx) => {
+      const y = mapY(tick);
+      svg.appendChild(
+        createSvgEl("line", {
+          x1: plotLeft,
+          y1: y,
+          x2: plotRight,
+          y2: y,
+          stroke: tIdx === 0 ? "var(--border-strong)" : "var(--border)",
+          "stroke-width": tIdx === 0 ? 1.2 : 0.9,
+          ...(tIdx > 0 ? { "stroke-dasharray": "3 3" } : {})
+        })
+      );
+      svg.appendChild(
+        createSvgEl(
+          "text",
+          {
+            x: plotLeft - 7,
+            y: y + 3.5,
+            "text-anchor": "end",
+            "font-size": "10",
+            "font-weight": "500",
+            fill: "var(--ink-muted)"
+          },
+          `${tick}%`
+        )
+      );
+    });
+
+    const padX = panel.type === "bar" ? 22 : 16;
+    const stepX = nStages > 1 ? (plotW - padX * 2) / (nStages - 1) : 0;
+    const xAt = (idx) => (nStages > 1 ? plotLeft + padX + idx * stepX : plotLeft + plotW / 2);
+
+    if (panel.type === "dual") {
+      const p1Pts = [];
+      const p2Pts = [];
+
+      measured.forEach((stage, idx) => {
+        const cx = xAt(idx);
+        const v1 = stage[panel.p1Key];
+        const v2 = stage[panel.p2Key];
+        if (v1 !== null && v1 !== undefined) {
+          p1Pts.push({ x: cx, y: mapY(v1), val: Number(v1), isBase: idx === 0 });
+        }
+        if (v2 !== null && v2 !== undefined) {
+          p2Pts.push({ x: cx, y: mapY(v2), val: Number(v2), isBase: idx === 0 });
+        }
+      });
+
+      // Draw connecting polylines
+      if (p1Pts.length > 1) {
+        svg.appendChild(
+          createSvgEl("polyline", {
+            points: p1Pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "),
+            fill: "none",
+            stroke: "var(--accent-cobalt)",
+            "stroke-width": 2.2,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          })
+        );
+      }
+      if (p2Pts.length > 1) {
+        svg.appendChild(
+          createSvgEl("polyline", {
+            points: p2Pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "),
+            fill: "none",
+            stroke: "var(--accent-vermilion)",
+            "stroke-width": 2.2,
+            "stroke-dasharray": "5 3",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          })
+        );
+      }
+
+      // Draw markers & mathematically collision-free labels
+      measured.forEach((stage, idx) => {
+        const cx = xAt(idx);
+        const v1 = stage[panel.p1Key];
+        const v2 = stage[panel.p2Key];
+        const isBase = idx === 0 || stage.id === "base";
+
+        if (v1 === null || v1 === undefined) return;
+        const n1 = Number(v1);
+        const n2 = v2 !== null && v2 !== undefined ? Number(v2) : null;
+        const y1 = mapY(n1);
+        const y2 = n2 !== null ? mapY(n2) : null;
+
+        // Vertical micro-connector between P1 and P2 when distinct
+        if (n2 !== null && Math.abs(n1 - n2) >= 0.05) {
+          svg.appendChild(
+            createSvgEl("line", {
+              x1: cx,
+              y1,
+              x2: cx,
+              y2,
+              stroke: "var(--border-strong)",
+              "stroke-width": 1.2
+            })
+          );
+        }
+
+        // Dots
+        if (n2 !== null && Math.abs(n1 - n2) < 0.05) {
+          svg.appendChild(
+            createSvgEl("circle", {
+              cx,
+              cy: y1,
+              r: 4.5,
+              fill: isBase ? "var(--ink-muted)" : "var(--accent-cobalt)",
+              stroke: "var(--bg-paper)",
+              "stroke-width": 1.6
+            })
+          );
+          svg.appendChild(
+            createSvgEl(
+              "text",
+              {
+                x: cx,
+                y: Math.max(plotTop + 10, y1 - 10),
+                "text-anchor": "middle",
+                "font-size": "9.8",
+                "font-weight": "700",
+                fill: isBase ? "var(--ink-secondary)" : "var(--ink-primary)"
+              },
+              `${n1.toFixed(1)}%`
+            )
+          );
+        } else {
+          // Pass-1 dot (cobalt)
+          svg.appendChild(
+            createSvgEl("circle", {
+              cx,
+              cy: y1,
+              r: 4.1,
+              fill: "var(--accent-cobalt)",
+              stroke: "var(--bg-paper)",
+              "stroke-width": 1.5
+            })
+          );
+          if (n2 !== null) {
+            // Pass-2 dot (vermilion)
+            svg.appendChild(
+              createSvgEl("circle", {
+                cx,
+                cy: y2,
+                r: 4.1,
+                fill: "var(--accent-vermilion)",
+                stroke: "var(--bg-paper)",
+                "stroke-width": 1.5
+              })
+            );
+
+            // Place higher score ABOVE its dot, lower score BELOW its dot
+            const p1IsHigher = n1 >= n2;
+            const highY = p1IsHigher ? y1 : y2;
+            const lowY = p1IsHigher ? y2 : y1;
+            const highVal = p1IsHigher ? n1 : n2;
+            const lowVal = p1IsHigher ? n2 : n1;
+            const highColor = p1IsHigher ? "var(--accent-cobalt)" : "var(--accent-vermilion)";
+            const lowColor = p1IsHigher ? "var(--accent-vermilion)" : "var(--accent-cobalt)";
+
+            svg.appendChild(
+              createSvgEl(
+                "text",
+                {
+                  x: cx,
+                  y: Math.max(plotTop + 8, highY - 10),
+                  "text-anchor": "middle",
+                  "font-size": "9.6",
+                  "font-weight": "700",
+                  fill: highColor,
+                  stroke: "var(--bg-paper)",
+                  "stroke-width": "3.5",
+                  "paint-order": "stroke",
+                  "stroke-linejoin": "round"
+                },
+                `${highVal.toFixed(1)}%`
+              )
+            );
+            const prevStage = idx > 0 ? measured[idx - 1] : null;
+            const prevLowVal = prevStage ? Number(prevStage[p1IsHigher ? panel.p2Key : panel.p1Key] ?? lowVal) : lowVal;
+            const steepRiseFromLeft = idx > 0 && lowVal - prevLowVal >= 6;
+            svg.appendChild(
+              createSvgEl(
+                "text",
+                {
+                  x: steepRiseFromLeft ? cx + 12 : cx,
+                  y: Math.min(plotBottom - 4, lowY + 16),
+                  "text-anchor": "middle",
+                  "font-size": "9.6",
+                  "font-weight": "700",
+                  fill: lowColor,
+                  stroke: "var(--bg-paper)",
+                  "stroke-width": "3.5",
+                  "paint-order": "stroke",
+                  "stroke-linejoin": "round"
+                },
+                `${lowVal.toFixed(1)}%`
+              )
+            );
+          }
+        }
+      });
+    } else {
+      // Bar chart panel (vn-sovereignty-eval)
+      const barW = 28;
+      measured.forEach((stage, idx) => {
+        const val = stage[panel.valKey];
+        if (val === null || val === undefined) return;
+        const num = Number(val);
+        const cx = xAt(idx);
+        const topY = mapY(num);
+        const bh = Math.max(2, plotBottom - topY);
+        const isBase = idx === 0 || stage.id === "base";
+
+        svg.appendChild(
+          createSvgEl("rect", {
+            x: cx - barW / 2,
+            y: topY,
+            width: barW,
+            height: bh,
+            rx: 4,
+            fill: isBase ? "var(--ink-muted)" : "var(--accent-emerald)"
+          })
+        );
+        svg.appendChild(
+          createSvgEl(
+            "text",
+            {
+              x: cx,
+              y: topY - 7,
+              "text-anchor": "middle",
+              "font-size": "9.8",
+              "font-weight": "700",
+              fill: isBase ? "var(--ink-secondary)" : "var(--accent-emerald)"
+            },
+            `${num.toFixed(0)}%`
+          )
+        );
+      });
+    }
+
+    // Crisp 2-line X-axis stage labels (zero overlap)
+    measured.forEach((stage, idx) => {
+      const cx = xAt(idx);
+      const tick = getStageTickParts(stage, idx);
+      svg.appendChild(
+        createSvgEl(
+          "text",
+          {
+            x: cx,
+            y: plotBottom + 16,
+            "text-anchor": "middle",
+            "font-size": "10",
+            "font-weight": "700",
+            fill: "var(--ink-primary)"
+          },
+          tick.code
+        )
+      );
+      svg.appendChild(
+        createSvgEl(
+          "text",
+          {
+            x: cx,
+            y: plotBottom + 29,
+            "text-anchor": "middle",
+            "font-size": "9.5",
+            "font-weight": "500",
+            fill: "var(--ink-muted)"
+          },
+          tick.name
+        )
+      );
+    });
+  });
+
+  // Bottom Gate alpha & Adaptive Depth telemetry ribbon
+  svg.appendChild(
+    createSvgEl("rect", {
+      x: 12,
+      y: 318,
+      width: width - 24,
+      height: 26,
+      rx: 6,
+      fill: "var(--bg-subtle)",
+      stroke: "var(--border)",
+      "stroke-width": 1
+    })
+  );
+
+  const alphaSeq = measured
+    .map((s) => (s.alpha === 0 ? "0.0" : Number(s.alpha).toFixed(4)))
+    .join(" → ");
+  const routingTxt =
+    adaptiveGate && adaptiveGate.pass2_routing_pct !== undefined
+      ? isVi
+        ? `Cổng Thích ứng: ${adaptiveGate.pass2_routing_pct}% Lượt 2 · ${adaptiveGate.pass2_retention_pct.toFixed(0)}% bảo toàn`
+        : `Adaptive Gate: ${adaptiveGate.pass2_routing_pct}% Pass-2 routing · ${adaptiveGate.pass2_retention_pct.toFixed(0)}% retention`
+      : "";
+
+  svg.appendChild(
+    createSvgEl(
+      "text",
+      {
+        x: 24,
+        y: 335,
+        "font-size": "10.8",
+        "font-family": "var(--font-mono)",
+        fill: "var(--ink-secondary)"
+      },
+      `Gate α: ${alphaSeq}`
+    )
+  );
+  if (routingTxt) {
+    svg.appendChild(
+      createSvgEl(
+        "text",
+        {
+          x: width - 24,
+          y: 335,
+          "text-anchor": "end",
+          "font-size": "10.8",
+          "font-weight": "600",
+          fill: "var(--accent-emerald)"
+        },
+        routingTxt
+      )
+    );
+  }
+
+  return true;
+}
+
+function shortQuantName(label) {
+  return String(label || "")
+    .replace("VME-1.0-", "")
+    .replace("Mixed-16GB-QAT+TurboQuant-3bit", "Mixed-QAT + TQ-3bit")
+    .replace("Mixed-16GB-PTQ", "Mixed-16GB PTQ")
+    .replace("Mixed-16GB-QAT", "Mixed-16GB QAT")
+    .replace("All-4bit-NF4", "All-4bit NF4");
+}
+
+function renderQuantizationSection(quantRows) {
+  if (!Array.isArray(quantRows) || quantRows.length === 0) {
+    return false;
+  }
+
+  const tbody = qs("#quant-tbody");
+  const svg = qs("#quant-chart-svg");
+  if (!tbody || !svg) return false;
+
+  const isVi = state.lang === "vi";
+
+  // 1. Render 5-way table
+  tbody.replaceChildren(
+    ...quantRows.map((row) => {
+      const tr = createEl("tr");
+      const vramVal = Number(row.vram_gb);
+      const fits16 = !Number.isNaN(vramVal) && vramVal <= 16.0;
+      const vramCell = createEl(
+        "td",
+        { className: `mono-id ${fits16 ? "vram-fit" : "vram-over"}` },
+        Number.isNaN(vramVal) ? "—" : `${vramVal.toFixed(2)} GB`
+      );
+
+      const kvTd = createEl("td");
+      if (row.kv_compression_ratio && Number(row.kv_compression_ratio) > 1.0) {
+        kvTd.appendChild(
+          createEl(
+            "span",
+            { className: "kv-pill" },
+            `${Number(row.kv_compression_ratio).toFixed(2)}× · ${Number(row.kv_compressed_mb).toFixed(1)} MB`
+          )
+        );
+      } else {
+        kvTd.textContent = "BF16 (1.0×)";
+      }
+
+      const displayLabel = String(row.label || "—").replace("+TurboQuant-3bit", " + TurboQuant-3bit");
+
+      tr.append(
+        createEl("td", {}, displayLabel),
+        vramCell,
+        createPassCell(row.vmlu_p1, row.vmlu_p2),
+        createPassCell(row.vmmu_p1, row.vmmu_p2),
+        createEl("td", {}, formatPct(row.sovereignty_pct)),
+        kvTd,
+        createEl(
+          "td",
+          { className: "mono-id" },
+          row.cjk_leaks === null || row.cjk_leaks === undefined ? "—" : String(row.cjk_leaks)
+        )
+      );
+      return tr;
+    })
+  );
+
+  // 2. Render 2-panel horizontal comparison SVG (920 x 310)
+  svg.replaceChildren();
+
+  // Top legend
+  const qLegend = [
+    { x: 16, color: "var(--accent-cobalt)", label: isVi ? "VRAM phù hợp 16 GB / VMLU tốt nhất" : "Fits 16 GB VRAM / Best VMLU (%)" },
+    { x: 274, color: "var(--accent-emerald)", label: isVi ? "Chủ quyền (%) / TurboQuant 5.175× KV" : "Sovereignty (%) / TurboQuant 5.175× KV" },
+    { x: 564, color: "var(--accent-vermilion)", dashed: true, label: isVi ? "Trần GPU 16 GB / Vượt ngưỡng" : "16 GB GPU Ceiling / Over Budget" }
+  ];
+  for (const item of qLegend) {
+    if (item.dashed) {
+      svg.appendChild(
+        createSvgEl("line", {
+          x1: item.x,
+          y1: 17,
+          x2: item.x + 18,
+          y2: 17,
+          stroke: item.color,
+          "stroke-width": 2,
+          "stroke-dasharray": "4 2.5"
+        })
+      );
+    } else {
+      svg.appendChild(
+        createSvgEl("rect", {
+          x: item.x,
+          y: 11,
+          width: 12,
+          height: 12,
+          rx: 2.5,
+          fill: item.color
+        })
+      );
+    }
+    svg.appendChild(
+      createSvgEl(
+        "text",
+        {
+          x: item.x + (item.dashed ? 24 : 18),
+          y: 21,
+          "font-size": "11",
+          "font-weight": "600",
+          fill: "var(--ink-secondary)"
+        },
         item.label
       )
     );
-    lx += item.label.length * 6.5 + 34;
   }
 
-  // Horizontal gridlines (0..100%)
-  const ticks = [0, 25, 50, 75, 100];
-  for (const tick of ticks) {
-    const y = margin.top + plotH - (tick / 100) * plotH;
+  const panelY = 38;
+  const panelH = 260;
+  const leftPanel = { x: 12, w: 438 };
+  const rightPanel = { x: 468, w: 440 };
+
+  // Panel frames
+  [leftPanel, rightPanel].forEach((p, idx) => {
     svg.appendChild(
-      createSvgEl("line", {
-        x1: margin.left,
-        y1: y,
-        x2: width - margin.right,
-        y2: y,
-        stroke: tick === 0 ? "var(--border-strong)" : "var(--border)",
-        "stroke-width": tick === 0 ? 1.4 : 1
+      createSvgEl("rect", {
+        x: p.x,
+        y: panelY,
+        width: p.w,
+        height: panelH,
+        rx: 8,
+        fill: "var(--bg-paper)",
+        stroke: "var(--border)",
+        "stroke-width": 1
       })
     );
     svg.appendChild(
       createSvgEl(
         "text",
         {
-          x: margin.left - 8,
-          y: y + 4,
-          "text-anchor": "end",
-          "font-size": "11",
+          x: p.x + 14,
+          y: panelY + 23,
+          "font-size": "12",
+          "font-weight": "700",
+          fill: "var(--ink-primary)"
+        },
+        idx === 0
+          ? isVi
+            ? "VRAM Độc lập (GB) vs Giới hạn 16 GB"
+            : "Standalone VRAM (GB) vs 16 GB Limit"
+          : isVi
+            ? "Bảo toàn VMLU & Chủ quyền (%)"
+            : "VMLU Best-Pass & Sovereignty Retention (%)"
+      )
+    );
+  });
+
+  // Left Panel Plot Coordinates (VRAM 0..26 GB)
+  const lPlotLeft = leftPanel.x + 148;
+  const lPlotRight = leftPanel.x + leftPanel.w - 64;
+  const lPlotW = lPlotRight - lPlotLeft;
+  const maxVram = 25;
+  const vramToX = (gb) => lPlotLeft + (Math.min(maxVram, Number(gb)) / maxVram) * lPlotW;
+
+  const rowStartY = panelY + 52;
+  const rowStep = 40;
+  const plotBottomY = rowStartY + (quantRows.length - 1) * rowStep + 26;
+
+  // Vertical VRAM gridlines (0, 8, 16, 24 GB)
+  [0, 8, 16, 24].forEach((tick) => {
+    const tx = vramToX(tick);
+    const isCeiling = tick === 16;
+    svg.appendChild(
+      createSvgEl("line", {
+        x1: tx,
+        y1: panelY + 38,
+        x2: tx,
+        y2: plotBottomY,
+        stroke: isCeiling ? "var(--accent-vermilion)" : "var(--border)",
+        "stroke-width": isCeiling ? 1.6 : 0.9,
+        ...(isCeiling ? { "stroke-dasharray": "4 3" } : {})
+      })
+    );
+    svg.appendChild(
+      createSvgEl(
+        "text",
+        {
+          x: tx,
+          y: plotBottomY + 14,
+          "text-anchor": "middle",
+          "font-size": "9.8",
+          "font-weight": isCeiling ? "700" : "500",
+          fill: isCeiling ? "var(--accent-vermilion)" : "var(--ink-muted)"
+        },
+        `${tick} GB`
+      )
+    );
+  });
+
+  // Right Panel Plot Coordinates (0..100%)
+  const rPlotLeft = rightPanel.x + 122;
+  const rPlotRight = rightPanel.x + rightPanel.w - 56;
+  const rPlotW = rPlotRight - rPlotLeft;
+  const pctToX = (pct) => rPlotLeft + (Math.min(100, Number(pct)) / 100) * rPlotW;
+
+  [0, 25, 50, 75, 100].forEach((tick) => {
+    const tx = pctToX(tick);
+    svg.appendChild(
+      createSvgEl("line", {
+        x1: tx,
+        y1: panelY + 38,
+        x2: tx,
+        y2: plotBottomY,
+        stroke: "var(--border)",
+        "stroke-width": 0.9,
+        ...(tick > 0 ? { "stroke-dasharray": "3 3" } : {})
+      })
+    );
+    svg.appendChild(
+      createSvgEl(
+        "text",
+        {
+          x: tx,
+          y: plotBottomY + 14,
+          "text-anchor": "middle",
+          "font-size": "9.8",
+          "font-weight": "500",
           fill: "var(--ink-muted)"
         },
         `${tick}%`
       )
     );
-  }
+  });
 
-  const metricGroups = [
-    { key: "vmlu", label: "VMLU (tridm/VMLU)", type: "dual" },
-    { key: "vmmu", label: "VMMU (anvo25/vmmu)", type: "dual" },
-    { key: "sovereignty", label: "vn-sovereignty-eval", type: "single" }
-  ];
+  // Rows in both panels
+  quantRows.forEach((row, idx) => {
+    const ry = rowStartY + idx * rowStep;
+    const shortName = shortQuantName(row.label);
+    const vram = Number(row.vram_gb);
+    const fits16 = vram <= 16.0;
+    const isTQ = row.kv_compression_ratio && Number(row.kv_compression_ratio) > 1.0;
+    const isAll4 = String(row.label || "").includes("All-4bit");
 
-  const groupW = plotW / metricGroups.length;
-
-  metricGroups.forEach((group, gIdx) => {
-    const groupCenterX = margin.left + groupW * gIdx + groupW / 2;
-
-    // Build bars dynamically from measured stages
-    const bars = [];
-    measured.forEach((stage, sIdx) => {
-      const isBase = stage.id === "base" || sIdx === 0;
-      const shortName = isBase ? "Base" : stage.label.replace("VME-1.0-", "");
-
-      if (group.type === "dual") {
-        const p1Val = group.key === "vmlu" ? stage.vmlu_p1 : stage.vmmu_p1;
-        const p2Val = group.key === "vmlu" ? stage.vmlu_p2 : stage.vmmu_p2;
-        if (isBase && p1Val !== null && p2Val !== null && p1Val === p2Val) {
-          bars.push({
-            value: Number(p1Val),
-            color: "var(--ink-muted)",
-            subLabel: `${shortName} P1/P2`
-          });
-        } else {
-          if (p1Val !== null) {
-            bars.push({
-              value: Number(p1Val),
-              color: isBase ? "var(--ink-muted)" : "var(--accent-cobalt)",
-              subLabel: `${shortName} P1`
-            });
-          }
-          if (p2Val !== null) {
-            bars.push({
-              value: Number(p2Val),
-              color: isBase ? "var(--ink-muted)" : "var(--accent-vermilion)",
-              subLabel: `${shortName} P2`
-            });
-          }
-        }
-      } else if (stage.sovereignty_pct !== null) {
-        bars.push({
-          value: Number(stage.sovereignty_pct),
-          color: isBase ? "var(--ink-muted)" : "var(--accent-emerald)",
-          subLabel: shortName
-        });
-      }
-    });
-
-    const barW = Math.min(42, Math.floor((groupW - 64) / Math.max(1, bars.length)) - 12);
-    const barGap = Math.max(14, Math.min(24, Math.floor((groupW - 48 - bars.length * barW) / Math.max(1, bars.length - 1))));
-    const totalBarsW = bars.length * barW + (bars.length - 1) * barGap;
-    const startX = groupCenterX - totalBarsW / 2;
-
-    bars.forEach((bar, bIdx) => {
-      const bx = startX + bIdx * (barW + barGap);
-      const bh = Math.max(2, (bar.value / 100) * plotH);
-      const by = margin.top + plotH - bh;
-
-      svg.appendChild(
-        createSvgEl("rect", {
-          x: bx,
-          y: by,
-          width: barW,
-          height: bh,
-          rx: 4,
-          fill: bar.color
-        })
-      );
-
-      svg.appendChild(
-        createSvgEl(
-          "text",
-          {
-            x: bx + barW / 2,
-            y: by - 6,
-            "text-anchor": "middle",
-            "font-size": "11",
-            "font-weight": "600",
-            fill: "var(--ink-primary)"
-          },
-          `${bar.value.toFixed(1)}%`
-        )
-      );
-
-      svg.appendChild(
-        createSvgEl(
-          "text",
-          {
-            x: bx + barW / 2,
-            y: margin.top + plotH + 16,
-            "text-anchor": "middle",
-            "font-size": "10.5",
-            "font-weight": "500",
-            fill: "var(--ink-secondary)"
-          },
-          bar.subLabel
-        )
-      );
-    });
-
+    // Left panel row label + VRAM bar
     svg.appendChild(
       createSvgEl(
         "text",
         {
-          x: groupCenterX,
-          y: margin.top + plotH + 38,
-          "text-anchor": "middle",
-          "font-size": "12",
+          x: lPlotLeft - 10,
+          y: ry + 14,
+          "text-anchor": "end",
+          "font-size": "10.8",
           "font-weight": "600",
           fill: "var(--ink-primary)"
         },
-        group.label
+        shortName
       )
     );
+    const barEnd = vramToX(vram);
+    svg.appendChild(
+      createSvgEl("rect", {
+        x: lPlotLeft,
+        y: ry + 1,
+        width: Math.max(4, barEnd - lPlotLeft),
+        height: 18,
+        rx: 4,
+        fill: !fits16
+          ? "var(--accent-vermilion)"
+          : isTQ
+            ? "var(--accent-emerald)"
+            : isAll4
+              ? "var(--ink-muted)"
+              : "var(--accent-cobalt)"
+      })
+    );
+    svg.appendChild(
+      createSvgEl(
+        "text",
+        {
+          x: barEnd + 7,
+          y: ry + 14,
+          "font-size": "10.3",
+          "font-weight": "700",
+          fill: !fits16 ? "var(--accent-vermilion)" : "var(--ink-primary)",
+          stroke: "var(--bg-paper)",
+          "stroke-width": "3.5",
+          "paint-order": "stroke",
+          "stroke-linejoin": "round"
+        },
+        `${vram.toFixed(2)} GB`
+      )
+    );
+
+    // Right panel short label + dual slim bars (Best VMLU + Sovereignty)
+    const compactRightLabel = shortName
+      .replace("Mixed-16GB ", "Mixed ")
+      .replace("Mixed-QAT + TQ-3bit", "QAT + TQ-3bit");
+    svg.appendChild(
+      createSvgEl(
+        "text",
+        {
+          x: rPlotLeft - 10,
+          y: ry + 14,
+          "text-anchor": "end",
+          "font-size": "10.5",
+          "font-weight": "600",
+          fill: "var(--ink-primary)"
+        },
+        compactRightLabel
+      )
+    );
+
+    const bestVmlu = Math.max(Number(row.vmlu_p1 || 0), Number(row.vmlu_p2 || 0));
+    const vmluEnd = pctToX(bestVmlu);
+    svg.appendChild(
+      createSvgEl("rect", {
+        x: rPlotLeft,
+        y: ry - 2,
+        width: Math.max(4, vmluEnd - rPlotLeft),
+        height: 10,
+        rx: 3,
+        fill: isAll4 ? "var(--ink-muted)" : "var(--accent-cobalt)"
+      })
+    );
+    svg.appendChild(
+      createSvgEl(
+        "text",
+        {
+          x: vmluEnd + 6,
+          y: ry + 6.5,
+          "font-size": "9.5",
+          "font-weight": "700",
+          fill: isAll4 ? "var(--ink-secondary)" : "var(--accent-cobalt)"
+        },
+        `${bestVmlu.toFixed(1)}%`
+      )
+    );
+
+    if (row.sovereignty_pct !== null && row.sovereignty_pct !== undefined) {
+      const sov = Number(row.sovereignty_pct);
+      const sovEnd = pctToX(sov);
+      svg.appendChild(
+        createSvgEl("rect", {
+          x: rPlotLeft,
+          y: ry + 11,
+          width: Math.max(4, sovEnd - rPlotLeft),
+          height: 10,
+          rx: 3,
+          fill: isAll4 ? "var(--accent-vermilion)" : "var(--accent-emerald)"
+        })
+      );
+      svg.appendChild(
+        createSvgEl(
+          "text",
+          {
+            x: sovEnd + 6,
+            y: ry + 19.5,
+            "font-size": "9.5",
+            "font-weight": "700",
+            fill: isAll4 ? "var(--accent-vermilion)" : "var(--accent-emerald)"
+          },
+          `${sov.toFixed(0)}%`
+        )
+      );
+    } else if (isTQ) {
+      svg.appendChild(
+        createSvgEl(
+          "text",
+          {
+            x: rPlotLeft + 4,
+            y: ry + 20,
+            "font-size": "9.6",
+            "font-weight": "700",
+            fill: "var(--accent-emerald)"
+          },
+          `KV Cache: ${Number(row.kv_compressed_mb).toFixed(1)} MB (${Number(row.kv_compression_ratio).toFixed(3)}× vs BF16)`
+        )
+      );
+    } else {
+      svg.appendChild(
+        createSvgEl(
+          "text",
+          {
+            x: rPlotLeft + 4,
+            y: ry + 20,
+            "font-size": "9.4",
+            "font-style": "italic",
+            fill: "var(--ink-muted)"
+          },
+          isVi ? "Chủ quyền: chưa đo riêng (—)" : "Sovereignty: not separately evaluated (—)"
+        )
+      );
+    }
   });
 
   return true;
