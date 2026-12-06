@@ -1,0 +1,114 @@
+/* ==========================================================================
+   VME-1.0 Open Research Portal — Design Tokens
+   Aesthetic: Editorial Scientific Monograph (Warm Archival Ivory & Slate)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces & Paper */
+  --bg-paper: #FAF8F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3EFE7;
+  --header-bg: rgba(250, 248, 244, 0.90);
+
+  /* Hairline Borders */
+  --border: #E4DEC9;
+  --border-strong: #CFC6AE;
+
+  /* Ink Hierarchy */
+  --ink-primary: #17191C;
+  --ink-secondary: #4E5560;
+  --ink-muted: #6E7581;
+
+  /* Editorial Accents */
+  --accent-vermilion: #A82A24;
+  --accent-vermilion-soft: rgba(168, 42, 36, 0.09);
+  --accent-vermilion-border: rgba(168, 42, 36, 0.24);
+  --on-vermilion: #FFFFFF;
+
+  --accent-cobalt: #1D4E89;
+  --accent-cobalt-soft: rgba(29, 78, 137, 0.09);
+  --accent-cobalt-border: rgba(29, 78, 137, 0.24);
+
+  --accent-emerald: #1F6F54;
+  --accent-emerald-soft: rgba(31, 111, 84, 0.10);
+  --accent-emerald-border: rgba(31, 111, 84, 0.26);
+
+  --accent-amber: #9A5B13;
+  --accent-amber-soft: rgba(154, 91, 19, 0.10);
+  --accent-amber-border: rgba(154, 91, 19, 0.26);
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Compact Editorial Type Scale */
+  --fs-h1: 28px;
+  --fs-h2: 18px;
+  --fs-h3: 15px;
+  --fs-body: 14px;
+  --fs-sm: 13px;
+  --fs-xs: 12px;
+  --lh-body: 1.62;
+  --lh-tight: 1.24;
+  --lh-snug: 1.38;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Crisp Hairline Elevation */
+  --shadow-hairline: 0 1px 0 rgba(23, 25, 28, 0.04);
+  --shadow-card: 0 1px 2px rgba(23, 25, 28, 0.04), 0 0 0 1px var(--border);
+  --shadow-elevated: 0 6px 18px rgba(23, 25, 28, 0.06), 0 1px 3px rgba(23, 25, 28, 0.04);
+
+  /* Layout */
+  --container-max: 1040px;
+  --focus-ring: 0 0 0 2px var(--bg-paper), 0 0 0 4px var(--accent-cobalt);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Dark Slate Surfaces */
+  --bg-paper: #131518;
+  --bg-surface: #1A1D22;
+  --bg-subtle: #20242B;
+  --header-bg: rgba(19, 21, 24, 0.90);
+
+  /* Hairline Borders */
+  --border: #2B303A;
+  --border-strong: #3D4452;
+
+  /* Ink Hierarchy */
+  --ink-primary: #ECEAE4;
+  --ink-secondary: #B1B7C2;
+  --ink-muted: #848C99;
+
+  /* Editorial Accents (WCAG AA tuned on #131518 / #1A1D22) */
+  --accent-vermilion: #E06D66;
+  --accent-vermilion-soft: rgba(224, 109, 102, 0.14);
+  --accent-vermilion-border: rgba(224, 109, 102, 0.32);
+  --on-vermilion: #131518;
+
+  --accent-cobalt: #6DA3E8;
+  --accent-cobalt-soft: rgba(109, 163, 232, 0.14);
+  --accent-cobalt-border: rgba(109, 163, 232, 0.32);
+
+  --accent-emerald: #52B788;
+  --accent-emerald-soft: rgba(82, 183, 136, 0.14);
+  --accent-emerald-border: rgba(82, 183, 136, 0.32);
+
+  --accent-amber: #E5A95C;
+  --accent-amber-soft: rgba(229, 169, 92, 0.14);
+  --accent-amber-border: rgba(229, 169, 92, 0.32);
+
+  /* Crisp Hairline Elevation */
+  --shadow-hairline: 0 1px 0 rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--border);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(0, 0, 0, 0.24);
+}

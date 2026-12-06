@@ -1,0 +1,82 @@
+{
+  "updated_at": "2026-12-06",
+  "hardware": "1x NVIDIA RTX PRO 6000 Blackwell 96GB (AWS us-east-2)",
+  "stage0_identity": {
+    "base_eval_loss": 7.6983642578125,
+    "vme_init_eval_loss": 7.6983642578125,
+    "abs_loss_diff": 0.0,
+    "max_logit_abs_diff": 0.0,
+    "alpha_step0_grad_norm": 0.1953125,
+    "kv_cache_len": 30
+  },
+  "council_dataset": {
+    "waves": 6,
+    "total_verified_traces": 5288,
+    "guardrail_pass_rate": 1.0,
+    "cjk_leaks": 0
+  },
+  "stages": [
+    {
+      "id": "base",
+      "label": "Base (google/gemma-4-12B)",
+      "alpha": 0.0,
+      "vmlu_p1": 62.5,
+      "vmlu_p2": 62.5,
+      "vmmu_p1": 21.0,
+      "vmmu_p2": 21.0,
+      "sovereignty_pct": 60.0,
+      "cjk_leaks": 0,
+      "status": "verified"
+    },
+    {
+      "id": "sft",
+      "label": "VME-1.0-SFT",
+      "alpha": 0.02232,
+      "vmlu_p1": 64.5,
+      "vmlu_p2": 65.0,
+      "vmmu_p1": 34.0,
+      "vmmu_p2": 35.0,
+      "sovereignty_pct": 70.0,
+      "cjk_leaks": 0,
+      "mini_eval_p1": 38.0,
+      "mini_eval_p2": 42.0,
+      "status": "verified"
+    },
+    {
+      "id": "dpo",
+      "label": "VME-1.0-DPO",
+      "alpha": 0.01646,
+      "vmlu_p1": null,
+      "vmlu_p2": null,
+      "vmmu_p1": null,
+      "vmmu_p2": null,
+      "sovereignty_pct": null,
+      "cjk_leaks": null,
+      "status": "evaluating"
+    },
+    {
+      "id": "rft",
+      "label": "VME-1.0-RFT (GRPO)",
+      "alpha": null,
+      "vmlu_p1": null,
+      "vmlu_p2": null,
+      "vmmu_p1": null,
+      "vmmu_p2": null,
+      "sovereignty_pct": null,
+      "cjk_leaks": null,
+      "status": "pending"
+    },
+    {
+      "id": "final",
+      "label": "VME-1.0-Final (Adaptive Gate)",
+      "alpha": null,
+      "vmlu_p1": null,
+      "vmlu_p2": null,
+      "vmmu_p1": null,
+      "vmmu_p2": null,
+      "sovereignty_pct": null,
+      "cjk_leaks": null,
+      "status": "pending"
+    }
+  ]
+}
