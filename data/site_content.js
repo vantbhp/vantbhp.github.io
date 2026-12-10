@@ -259,7 +259,7 @@ export const SITE_CONTENT = {
           category: "2× H100 NVL Controlled A/B (N=24) · 12 Interactive 48 kHz WAVs",
           license: "CC-BY-NC-SA-4.0",
           description:
-            "Interactive dialogue report with collapsible <think> traces and playable 48 kHz WAV audio (37.64 dB mean SNR, 3.49% PhoWhisper RT-CER): Group A complementarity (+57.35pp Nôm / +83.33pp GDPT pedagogy), QVăn 100% cross-correction (0% sycophancy), and tokenizer glyph-handoff analysis.",
+            "Interactive dialogue report with collapsible <think> traces and playable 48 kHz WAV audio (37.64 dB mean SNR, 3.49% PhoWhisper RT-CER): transparent audit exposing VME-LTF-Large-1.1 literary hallucinations (0/6 manual literary accuracy despite 83.33% format check), QVăn 100% cross-correction (0% sycophancy), rime-nom-viet Telex leak, and tokenizer glyph-handoff loss.",
           url: "experiments/vme-qvan-dialogue/",
           ctaLabel: "Open Live Report"
         },
@@ -552,7 +552,7 @@ export const SITE_CONTENT = {
           category: "2× H100 NVL A/B (N=24) · 12 File WAV 48 kHz Tương tác",
           license: "CC-BY-NC-SA-4.0",
           description:
-            "Trang hội thoại tương tác mở/đóng <think> và nghe trực tiếp 12 file WAV 48 kHz (SNR TB 37.64 dB, PhoWhisper RT-CER 3.49%): cộng hưởng Nhóm A (+57.35pp Nôm / +83.33pp sư phạm GDPT), QVăn phản biện 100% (0% hùa sai) và phân tích mất chữ Nôm khi chuyền qua tokenizer Zero-CJK.",
+            "Trang hội thoại tương tác mở/đóng <think> và nghe trực tiếp 12 file WAV 48 kHz (SNR TB 37.64 dB, PhoWhisper RT-CER 3.49%): kiểm toán minh bạch chỉ rõ ảo giác Ngữ văn của VME-LTF-Large-1.1 (0/6 đúng nội dung văn dù đạt 83.33% hình thức), QVăn bắt bẫy 100% (0% hùa sai), nhiễu Telex rime-nom-viet và mất chữ Nôm khi chuyền qua tokenizer Zero-CJK.",
           url: "experiments/vme-qvan-dialogue/",
           ctaLabel: "Mở trang tương tác"
         },
