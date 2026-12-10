@@ -17,9 +17,9 @@ export const SITE_CONTENT = {
       name: "Van Le",
       handle: "vantbhp",
       affiliation: "Independent AI Researcher · Open AI Research Portal",
-      title: "Looped Multimodal Reasoning & Vietnamese Educational LLMs",
+      title: "Looped Multimodal Reasoning, Vietnamese Educational LLMs & Cultural Heritage AI",
       summary:
-        "Investigating depth-recurrent Looped Transformers (VME-1.1 12B Gemma-4, VME-LTF-Large-1.1 24B Magistral Apache-2.0) and sparse Hybrid Mamba-MoE (VME-A3B-Large-1.1 30B-A3B Nemotron-3) with native CUDA llama.cpp looped GGUF parity and reproducible Vietnamese STEM/Security benchmarks.",
+        "Investigating depth-recurrent Looped Transformers (VME-1.1 12B Gemma-4, VME-LTF-Large-1.1 24B Magistral Apache-2.0), Hybrid Mamba-MoE (VME-A3B-Large-1.1 30B-A3B), Unified Speech-Vision-Nôm Preservation (QVăn-30B ~29B), and 2D Kronecker Fused Triton TurboQuant kernels.",
       orcidId: "0009-0005-3514-106X",
       orcidUrl: "https://orcid.org/0009-0005-3514-106X",
       links: [
@@ -30,7 +30,7 @@ export const SITE_CONTENT = {
         },
         {
           id: "github",
-          label: "GitHub (vantbhp/VME)",
+          label: "GitHub (VME)",
           url: "https://github.com/vantbhp/VME"
         },
         {
@@ -39,9 +39,24 @@ export const SITE_CONTENT = {
           url: "https://huggingface.co/collections/vantbhp/vme-11-model-family-6b18c93d5189e14b0b4a74d0"
         },
         {
+          id: "qvan-collection",
+          label: "HF QVăn-30B Heritage",
+          url: "https://huggingface.co/collections/vantbhp/qvan-30b-cultural-heritage-family-6b1a95b4177c9575e90b71c4"
+        },
+        {
           id: "pdf-v11",
-          label: "VME-1.1 Report (PDF)",
+          label: "VME-1.1 PDF",
           url: "papers/VME-1.1_Technical_Report.pdf"
+        },
+        {
+          id: "pdf-qvan",
+          label: "QVăn-30B PDF",
+          url: "papers/QVan-30B_Technical_Report.pdf"
+        },
+        {
+          id: "dialogue-live",
+          label: "VME ⇄ QVăn Audit (48 kHz)",
+          url: "experiments/vme-qvan-dialogue/"
         },
         {
           id: "zenodo",
@@ -181,7 +196,7 @@ export const SITE_CONTENT = {
       quantChartNote:
         "Left: standalone GPU memory footprint against the 16 GB consumer ceiling. Right: best-pass VMLU accuracy and vn-sovereignty-eval retention (unmeasured cells explicitly shown as —).",
       quantFootnote:
-        "Dual-Pass KL Mini-QAT converged in 44.86s (50 steps, KL 19.37 → 5.39, -72.2%). Google Research TurboQuant-3bit (FWHT + Lloyd-Max + 1-bit QJL) compressed isolated 48L + Pass-1 Core KV memory by 5.175× (164.39 MB → 31.76 MB at 335 tokens, 0 CJK leaks)."
+        "Dual-Pass KL Mini-QAT converged in 44.86s (50 steps, KL 19.37 → 5.39, -72.2%). 2D Kronecker Fused Triton TurboQuant (FWHT + Lloyd-Max + 1-bit QJL, <= 1 ULP BF16) delivers 4.22×–8.32× kernel speedup and 1.52×–2.39× E2E speedup across VME-1.1 (9.09 tok/s, 5.175× KV), VME-LTF-Large-1.1 (13.12 tok/s, 5.02× KV), VME-A3B-Large-1.1, and QVăn-30B (16.31 tok/s, 5.172× KV on 16 Full-Attn layers, 48 Linear intact)."
     },
     artifacts: {
       heading: "Open Research Artifacts",
@@ -217,6 +232,36 @@ export const SITE_CONTENT = {
             "Controlled 3-architecture paper covering all 6 measured GPU reports, 180-PNG vn-stem-vision-eval breakdown, 1/12/24/32-slot concurrent serving, native looped GGUF parity, and Hopper vs. Blackwell hardware transparency.",
           url: "papers/VME-1.1_Technical_Report.pdf",
           ctaLabel: "Read PDF Report"
+        },
+        {
+          id: "qvan30b-family",
+          name: "QVăn-30B Cultural Heritage Family (BF16 + GGUF + mmproj)",
+          category: "Unified Speech–Vision–Chữ Nôm (~29B) · 260K Vocab · 48 kHz TTS",
+          license: "CC-BY-NC-SA-4.0",
+          description:
+            "Single-repo multimodal model uniting PhoWhisper-large Audio-In, Qwen3.8-27B (+6,144 Chữ Nôm Ext A–F, 1.177× lower fertility), 88.32% NomNaOCR woodblock vision, 95.56% empty-sys guardrails (100% sovereignty/identity), 48 kHz VieNeu-TTS-v3-Turbo, Hybrid Fused Triton TurboQuant (16.31 tok/s), and Q4_K_M/IQ4_XS/Q8_0/mmproj GGUFs.",
+          url: "https://huggingface.co/collections/vantbhp/qvan-30b-cultural-heritage-family-6b1a95b4177c9575e90b71c4",
+          ctaLabel: "Open QVăn Collection"
+        },
+        {
+          id: "qvan30b-pdf",
+          name: "QVăn-30B Technical Report (PDF & GitHub Code)",
+          category: "December 10, 2026 · 5-Axis Eval + 4-Model Triton + Multi-Agent Audit",
+          license: "CC-BY-NC-SA-4.0",
+          description:
+            "Complete scientific report covering 3-stage H100 DDP training, 12K Unicode-verified <think> distillation, 5-axis held-out evaluation, 2D Kronecker Fused Triton TurboQuant across 4 models, and transparent v1.0 linguistic/ASR error analysis.",
+          url: "papers/QVan-30B_Technical_Report.pdf",
+          ctaLabel: "Read QVăn PDF"
+        },
+        {
+          id: "vme-qvan-dialogue",
+          name: "VME-LTF-Large-1.1 ⇄ QVăn-30B Multi-Agent Audit (Live 48 kHz)",
+          category: "2× H100 NVL Controlled A/B (N=24) · 12 Interactive 48 kHz WAVs",
+          license: "CC-BY-NC-SA-4.0",
+          description:
+            "Interactive dialogue report with collapsible <think> traces and playable 48 kHz WAV audio (37.64 dB mean SNR, 3.49% PhoWhisper RT-CER): Group A complementarity (+57.35pp Nôm / +83.33pp GDPT pedagogy), QVăn 100% cross-correction (0% sycophancy), and tokenizer glyph-handoff analysis.",
+          url: "experiments/vme-qvan-dialogue/",
+          ctaLabel: "Open Live Report"
         },
         {
           id: "vme-benchmarks-hf",
@@ -265,9 +310,9 @@ export const SITE_CONTENT = {
       name: "Van Le",
       handle: "vantbhp",
       affiliation: "Nhà nghiên cứu AI Độc lập · Cổng Nghiên cứu AI Mở",
-      title: "Suy luận Đa phương thức Lặp vòng & LLM Giáo dục Việt Nam",
+      title: "Suy luận Lặp vòng, LLM Giáo dục Việt Nam & Bảo tồn Di sản Hán-Nôm",
       summary:
-        "Nghiên cứu đối chứng kiến trúc Looped Transformer (VME-1.1 12B Gemma-4, VME-LTF-Large-1.1 24B Magistral Apache-2.0) và Hybrid Mamba-MoE thưa (VME-A3B-Large-1.1 30B-A3B Nemotron-3) với nhân CUDA llama.cpp lặp vòng chính xác bit và các bộ chuẩn STEM/An toàn Việt Nam mở.",
+        "Nghiên cứu Looped Transformer (VME-1.1 12B Gemma-4, VME-LTF-Large-1.1 24B Magistral Apache-2.0), Hybrid Mamba-MoE (VME-A3B-Large-1.1 30B-A3B), mô hình hợp nhất Giọng nói–Thị giác–Chữ Nôm (QVăn-30B ~29B) và nhân 2D Kronecker Fused Triton TurboQuant.",
       orcidId: "0009-0005-3514-106X",
       orcidUrl: "https://orcid.org/0009-0005-3514-106X",
       links: [
@@ -278,7 +323,7 @@ export const SITE_CONTENT = {
         },
         {
           id: "github",
-          label: "GitHub (vantbhp/VME)",
+          label: "GitHub (VME)",
           url: "https://github.com/vantbhp/VME"
         },
         {
@@ -287,9 +332,24 @@ export const SITE_CONTENT = {
           url: "https://huggingface.co/collections/vantbhp/vme-11-model-family-6b18c93d5189e14b0b4a74d0"
         },
         {
+          id: "qvan-collection",
+          label: "HF QVăn-30B Di sản",
+          url: "https://huggingface.co/collections/vantbhp/qvan-30b-cultural-heritage-family-6b1a95b4177c9575e90b71c4"
+        },
+        {
           id: "pdf-v11",
           label: "Báo cáo VME-1.1 (PDF)",
           url: "papers/VME-1.1_Technical_Report.pdf"
+        },
+        {
+          id: "pdf-qvan",
+          label: "Báo cáo QVăn-30B (PDF)",
+          url: "papers/QVan-30B_Technical_Report.pdf"
+        },
+        {
+          id: "dialogue-live",
+          label: "Đối chứng VME ⇄ QVăn (48 kHz)",
+          url: "experiments/vme-qvan-dialogue/"
         },
         {
           id: "zenodo",
@@ -429,7 +489,7 @@ export const SITE_CONTENT = {
       quantChartNote:
         "Trái: mức chiếm VRAM độc lập đối chiếu trần 16 GB phổ thông. Phải: độ chính xác VMLU tốt nhất và tỷ lệ đạt vn-sovereignty-eval (ô chưa đo riêng được ghi rõ là —).",
       quantFootnote:
-        "Dual-Pass KL Mini-QAT hội tụ trong 44.86 giây (50 bước, KL 19.37 → 5.39, giảm 72.2%). Google Research TurboQuant-3bit (FWHT + Lloyd-Max + 1-bit QJL) nén bộ nhớ KV tách biệt 48L + Lõi Lượt 1 tới 5.175× (164.39 MB → 31.76 MB ở 335 token, 0 lỗi CJK)."
+        "Dual-Pass KL Mini-QAT hội tụ trong 44.86 giây (50 bước, giảm 72.2% KL). Nhân 2D Kronecker Fused Triton TurboQuant (FWHT + Lloyd-Max + 1-bit QJL, sai số <= 1 ULP BF16) tăng tốc 4.22×–8.32× mức kernel và 1.52×–2.39× E2E trên VME-1.1 (9.09 tok/s, nén 5.175×), VME-LTF-Large-1.1 (13.12 tok/s, 5.02×), VME-A3B-Large-1.1 và QVăn-30B (16.31 tok/s, 5.172× trên 16 tầng Full-Attn, giữ nguyên 48 tầng Linear)."
     },
     artifacts: {
       heading: "Tài nguyên Nghiên cứu Mở",
@@ -465,6 +525,36 @@ export const SITE_CONTENT = {
             "Báo cáo đối chứng trọn bộ 3 kiến trúc trên 6 phép đo GPU thật, phân rã 180 ảnh vn-stem-vision-eval, đo tải đồng thời 1/12/24/32 luồng (0 lỗi), kiểm định parity GGUF lặp vòng và minh bạch phần cứng Hopper vs. Blackwell.",
           url: "papers/VME-1.1_Technical_Report.pdf",
           ctaLabel: "Đọc PDF Báo cáo"
+        },
+        {
+          id: "qvan30b-family",
+          name: "QVăn-30B Di sản Hán-Nôm (BF16 + GGUF + mmproj)",
+          category: "Hợp nhất Giọng nói–Thị giác–Chữ Nôm (~29B) · 260K Vocab · 48 kHz TTS",
+          license: "CC-BY-NC-SA-4.0",
+          description:
+            "Mô hình đa phương thức 1-repo tích hợp PhoWhisper-large Audio-In, Qwen3.8-27B (+6.144 chữ Nôm Ext A–F, giảm fertility 1.177×), Vision OCR mộc bản NomNaOCR 88.32%, Red-Team 95.56% (100% chủ quyền/danh tính), giọng 48 kHz VieNeu-TTS, Hybrid Fused Triton TurboQuant (16.31 tok/s) và GGUF Q4_K_M/IQ4_XS/Q8_0/mmproj.",
+          url: "https://huggingface.co/collections/vantbhp/qvan-30b-cultural-heritage-family-6b1a95b4177c9575e90b71c4",
+          ctaLabel: "Mở Collection QVăn"
+        },
+        {
+          id: "qvan30b-pdf",
+          name: "Báo cáo Khoa học QVăn-30B (PDF & Mã nguồn GitHub)",
+          category: "10/12/2026 · Eval 5 trục + Triton 4 model + Đối chứng Đa tác nhân",
+          license: "CC-BY-NC-SA-4.0",
+          description:
+            "Báo cáo học thuật đầy đủ 3 giai đoạn huấn luyện H100 DDP, 12K mẫu chưng cất <think> chuẩn Unicode, kết quả 5 trục held-out, nhân Fused Triton TurboQuant 4 model và phân tích lỗi minh bạch cho bản v1.1.",
+          url: "papers/QVan-30B_Technical_Report.pdf",
+          ctaLabel: "Đọc PDF QVăn-30B"
+        },
+        {
+          id: "vme-qvan-dialogue",
+          name: "Thực nghiệm Đối chứng VME-LTF-Large-1.1 ⇄ QVăn-30B (Nghe 48 kHz)",
+          category: "2× H100 NVL A/B (N=24) · 12 File WAV 48 kHz Tương tác",
+          license: "CC-BY-NC-SA-4.0",
+          description:
+            "Trang hội thoại tương tác mở/đóng <think> và nghe trực tiếp 12 file WAV 48 kHz (SNR TB 37.64 dB, PhoWhisper RT-CER 3.49%): cộng hưởng Nhóm A (+57.35pp Nôm / +83.33pp sư phạm GDPT), QVăn phản biện 100% (0% hùa sai) và phân tích mất chữ Nôm khi chuyền qua tokenizer Zero-CJK.",
+          url: "experiments/vme-qvan-dialogue/",
+          ctaLabel: "Mở trang tương tác"
         },
         {
           id: "vme-benchmarks-hf",
