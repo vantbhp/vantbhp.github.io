@@ -45,8 +45,8 @@ export const SITE_CONTENT = {
         },
         {
           id: "zenodo",
-          label: "Zenodo DOI",
-          url: "https://doi.org/10.5281/zenodo.24903720"
+          label: "Zenodo v1.1 DOI",
+          url: "https://doi.org/10.5281/zenodo.25039300"
         }
       ]
     },
@@ -59,8 +59,8 @@ export const SITE_CONTENT = {
           mono: true
         },
         {
-          label: "Zenodo Concept DOI",
-          value: "10.5281/zenodo.24903720",
+          label: "Zenodo v1.1 DOI",
+          value: "10.5281/zenodo.25039300",
           mono: true
         },
         {
@@ -237,7 +237,7 @@ export const SITE_CONTENT = {
       copyBtn: "Copy BibTeX",
       copiedBtn: "Copied",
       bibtex:
-        "@misc{le2026vme11,\n  author       = {Le, Van},\n  title        = {{VME-1.1 Model Family}: Controlled Architectural Comparison of Looped Dense Transformers and Hybrid {Mamba-MoE} for Vietnamese Multimodal Education},\n  year         = {2026},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.24903720},\n  url          = {https://github.com/vantbhp/VME},\n  note         = {ORCID: 0009-0005-3514-106X; v1.0 DOI: 10.5281/zenodo.24903721; HF Collection: VME-1.1 Model Family}\n}",
+        "@misc{le2026vme11,\n  author       = {Le, Van},\n  title        = {{VME-1.1 Model Family}: Controlled Architectural Comparison of Looped Dense Transformers and Hybrid {Mamba-MoE} for Vietnamese Multimodal Education},\n  year         = {2026},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25039300},\n  url          = {https://doi.org/10.5281/zenodo.25039300},\n  note         = {ORCID: 0009-0005-3514-106X; Concept DOI: 10.5281/zenodo.24903720; Code: https://github.com/vantbhp/VME}\n}",
       legalNote:
         "Dual-Notice Licensing: Source code, native llama.cpp looped kernels, VME-LTF-Large-1.1 weights, and all Vietnamese evaluation benchmarks are licensed under Apache-2.0; VME-1.1 weights follow Gemma Terms of Use; VME-A3B-Large-1.1 weights follow NVIDIA Open Model License. Zero-PII & Decree 13/2023/ND-CP compliant."
     },
@@ -293,8 +293,8 @@ export const SITE_CONTENT = {
         },
         {
           id: "zenodo",
-          label: "Zenodo DOI",
-          url: "https://doi.org/10.5281/zenodo.24903720"
+          label: "Zenodo v1.1 DOI",
+          url: "https://doi.org/10.5281/zenodo.25039300"
         }
       ]
     },
@@ -307,8 +307,8 @@ export const SITE_CONTENT = {
           mono: true
         },
         {
-          label: "Zenodo Concept DOI",
-          value: "10.5281/zenodo.24903720",
+          label: "Zenodo v1.1 DOI",
+          value: "10.5281/zenodo.25039300",
           mono: true
         },
         {
@@ -485,7 +485,7 @@ export const SITE_CONTENT = {
       copyBtn: "Sao chép BibTeX",
       copiedBtn: "Đã sao chép",
       bibtex:
-        "@misc{le2026vme11,\n  author       = {Le, Van},\n  title        = {{VME-1.1 Model Family}: Controlled Architectural Comparison of Looped Dense Transformers and Hybrid {Mamba-MoE} for Vietnamese Multimodal Education},\n  year         = {2026},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.24903720},\n  url          = {https://github.com/vantbhp/VME},\n  note         = {ORCID: 0009-0005-3514-106X; v1.0 DOI: 10.5281/zenodo.24903721; HF Collection: VME-1.1 Model Family}\n}",
+        "@misc{le2026vme11,\n  author       = {Le, Van},\n  title        = {{VME-1.1 Model Family}: Controlled Architectural Comparison of Looped Dense Transformers and Hybrid {Mamba-MoE} for Vietnamese Multimodal Education},\n  year         = {2026},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25039300},\n  url          = {https://doi.org/10.5281/zenodo.25039300},\n  note         = {ORCID: 0009-0005-3514-106X; Concept DOI: 10.5281/zenodo.24903720; Code: https://github.com/vantbhp/VME}\n}",
       legalNote:
         "Thông báo Cấp phép Minh bạch: Mã nguồn, nhân llama.cpp lặp vòng, trọng số VME-LTF-Large-1.1 và toàn bộ bộ chuẩn Việt Nam tuân theo Apache-2.0; VME-1.1 tuân theo Gemma Terms of Use; VME-A3B-Large-1.1 tuân theo NVIDIA Open Model License. Tuân thủ Nghị định 13/2023/NĐ-CP (0 dữ liệu cá nhân, 0 PDF sách giáo khoa bản quyền)."
     },

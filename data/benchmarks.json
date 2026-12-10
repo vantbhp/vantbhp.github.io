@@ -1,8 +1,9 @@
 {
   "updated_at": "2026-12-10",
   "zenodo_concept_doi": "10.5281/zenodo.24903720",
-  "zenodo_doi": "10.5281/zenodo.24903721",
-  "zenodo_url": "https://doi.org/10.5281/zenodo.24903720",
+  "zenodo_v11_doi": "10.5281/zenodo.25039300",
+  "zenodo_doi": "10.5281/zenodo.25039300",
+  "zenodo_url": "https://doi.org/10.5281/zenodo.25039300",
   "hf_collection_url": "https://huggingface.co/collections/vantbhp/vme-11-model-family-6b18c93d5189e14b0b4a74d0",
   "hardware": "NVIDIA RTX PRO 6000 Blackwell 96GB (AWS us-east-2) & NVIDIA H100 NVL 94GB (Brev)",
   "stage0_identity": {
