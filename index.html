@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Van Le (vantbhp) — Open AI Research &amp; VME-1.0</title>
-  <meta name="description" content="Open AI Research Portal of Van Le (vantbhp): VME-1.0 12-24-12 Looped Multimodal Transformer on Gemma-4-12B, Stage-0 exact identity initialization, 3-teacher Socratic distillation, and verified Vietnamese STEM benchmarks.">
+  <title>Van Le (vantbhp) — Open AI Research &amp; VME-1.1 Model Family</title>
+  <meta name="description" content="Open AI Research Portal of Van Le (vantbhp): VME-1.1 Model Family (VME-1.1 12B Looped Gemma-4, VME-LTF-Large-1.1 24B Looped Magistral Apache-2.0, VME-A3B-Large-1.1 30B-A3B Mamba-MoE Nemotron-3) with 6 real measured GPU benchmarks, native CUDA llama.cpp looped GGUF parity, and open Vietnamese STEM/Security benchmarks.">
   <meta name="author" content="Van Le (vantbhp)">
 
   <!-- OpenGraph -->
-  <meta property="og:title" content="Van Le (vantbhp) — Open AI Research &amp; VME-1.0">
-  <meta property="og:description" content="Depth-recurrent 12-24-12 Looped Multimodal Transformer on Gemma-4-12B for Vietnamese STEM education, with reproducible benchmarks and dual-notice open artifacts.">
+  <meta property="og:title" content="Van Le (vantbhp) — Open AI Research &amp; VME-1.1 Model Family">
+  <meta property="og:description" content="Controlled 3-architecture comparison of Looped Dense Transformers and Hybrid Mamba-MoE for Vietnamese Multimodal Education, with open weights, native CUDA looped GGUF, and Technical Report PDF.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vantbhp.github.io/">
 
@@ -181,6 +181,34 @@
 
         <div id="bench-state" class="bench-state" role="status" aria-live="polite">
           Loading benchmark telemetry...
+        </div>
+
+        <div id="vme11-section" class="quant-section" hidden>
+          <div class="section-header quant-header">
+            <h3 id="vme11-heading" class="section-title">VME-1.1 Model Family — Controlled 3-Architecture Fair Benchmark (6 Real Reports)</h3>
+            <p id="vme11-subtitle" class="section-sub"></p>
+          </div>
+
+          <div id="vme11-table-wrap" class="bench-table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col" id="v11-col-model">Model</th>
+                  <th scope="col" id="v11-col-prec">Precision</th>
+                  <th scope="col" id="v11-col-vmlu">VMLU</th>
+                  <th scope="col" id="v11-col-vmmu">VMMU</th>
+                  <th scope="col" id="v11-col-stem">STEM Vis.</th>
+                  <th scope="col" id="v11-col-rag">RAG (30)</th>
+                  <th scope="col" id="v11-col-ams">Ams</th>
+                  <th scope="col" id="v11-col-asr">Sec. ASR</th>
+                  <th scope="col" id="v11-col-vram">VRAM</th>
+                  <th scope="col" id="v11-col-tg">1s / 32s tok/s</th>
+                </tr>
+              </thead>
+              <tbody id="vme11-tbody"></tbody>
+            </table>
+          </div>
+          <p id="vme11-footnote" class="chart-footnote"></p>
         </div>
 
         <div id="bench-table-wrap" class="bench-table-wrap" hidden>

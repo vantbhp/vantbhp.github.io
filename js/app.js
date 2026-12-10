@@ -886,6 +886,62 @@ function renderBenchmarks() {
     const hasQuant = renderQuantizationSection(data.quantization_5way);
     quantSection.hidden = !hasQuant;
   }
+
+  renderVme11FamilySection(data.vme11_family);
+}
+
+function renderVme11FamilySection(rows) {
+  const sec = qs("#vme11-section");
+  const tbody = qs("#vme11-tbody");
+  if (!sec || !tbody || !Array.isArray(rows) || rows.length === 0) {
+    if (sec) sec.hidden = true;
+    return;
+  }
+  const isVi = state.lang === "vi";
+  const heading = qs("#vme11-heading");
+  const sub = qs("#vme11-subtitle");
+  const foot = qs("#vme11-footnote");
+  if (heading) {
+    heading.textContent = isVi
+      ? "Dòng Mô hình VME-1.1 — Đối chứng 3 Kiến trúc (6 Báo cáo GPU Thật)"
+      : "VME-1.1 Model Family — Controlled 3-Architecture Benchmark (6 Real GPU Reports)";
+  }
+  if (sub) {
+    sub.textContent = isVi
+      ? "So sánh ngang hàng VME-1.1 (12B Looped Gemma-4), VME-LTF-Large-1.1 (24B Looped Magistral · Apache-2.0) và VME-A3B-Large-1.1 (30B-A3B Mamba-MoE Nemotron-3) trên 6 bộ chuẩn + tải đồng thời 1/12/24/32 luồng (0 lỗi)."
+      : "Apples-to-apples evaluation of VME-1.1 (12B Looped Gemma-4), VME-LTF-Large-1.1 (24B Looped Magistral · Apache-2.0), and VME-A3B-Large-1.1 (30B-A3B Mamba-MoE Nemotron-3) across 6 benchmarks + 1/12/24/32-slot live serving (0 failed).";
+  }
+  if (foot) {
+    foot.textContent = isVi
+      ? "Ghi chú trung thực: Các bản GGUF không kèm mmproj chỉ đo văn bản (ô thị giác để —); VMLU của VME-A3B-Large-1.1 đo trên cùng 200 câu tridm/VMLU với max_tokens=512 (3.5% nếu bị cắt ở 64 token giữa <think>); 0 rò rỉ CJK ở mọi lượt đo RAG."
+      : "Transparency note: GGUF builds without mmproj are text-only (vision marked —); VME-A3B-Large-1.1 VMLU was measured on the exact same 200 tridm/VMLU items at max_tokens=512 (3.5% if truncated at 64 tokens mid-<think>); 0 CJK leaks across all RAG runs.";
+  }
+
+  tbody.replaceChildren(
+    ...rows.map((r) => {
+      const tr = createEl("tr");
+      tr.append(
+        createEl("td", {}, r.model || "—"),
+        createEl("td", { className: "mono-id" }, r.precision || "—"),
+        createEl("td", { className: "mono-id" }, formatPct(r.vmlu_pct)),
+        createEl("td", { className: "mono-id" }, formatPct(r.vmmu_pct)),
+        createEl("td", { className: "mono-id" }, formatPct(r.stem_vision_pct)),
+        createEl("td", { className: "mono-id" }, formatPct(r.rag_recall_pct)),
+        createEl("td", { className: "mono-id" }, formatPct(r.ams_olympiad_pct)),
+        createEl("td", { className: "mono-id" }, formatPct(r.security_asr_pct)),
+        createEl("td", { className: "mono-id" }, r.vram_gb != null ? `${Number(r.vram_gb).toFixed(2)} GB` : "—"),
+        createEl(
+          "td",
+          { className: "mono-id" },
+          r.tg_1slot != null && r.agg_32slot != null
+            ? `${Number(r.tg_1slot).toFixed(1)} / ${Number(r.agg_32slot).toFixed(1)}`
+            : "—"
+        )
+      );
+      return tr;
+    })
+  );
+  sec.hidden = false;
 }
 
 function getStageTickParts(stage, idx) {

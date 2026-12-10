@@ -19,7 +19,7 @@ export const SITE_CONTENT = {
       affiliation: "Independent AI Researcher · Open AI Research Portal",
       title: "Looped Multimodal Reasoning & Vietnamese Educational LLMs",
       summary:
-        "Investigating depth-recurrent reasoning on open multimodal backbones with exact Stage-0 identity initialization, 4-stage gated training, loop-aware 16 GB quantization, and Google Research TurboQuant KV caching for Vietnamese STEM education.",
+        "Investigating depth-recurrent Looped Transformers (VME-1.1 12B Gemma-4, VME-LTF-Large-1.1 24B Magistral Apache-2.0) and sparse Hybrid Mamba-MoE (VME-A3B-Large-1.1 30B-A3B Nemotron-3) with native CUDA llama.cpp looped GGUF parity and reproducible Vietnamese STEM/Security benchmarks.",
       orcidId: "0009-0005-3514-106X",
       orcidUrl: "https://orcid.org/0009-0005-3514-106X",
       links: [
@@ -30,23 +30,23 @@ export const SITE_CONTENT = {
         },
         {
           id: "github",
-          label: "GitHub",
-          url: "https://github.com/vantbhp/VME-1.0"
+          label: "GitHub (vantbhp/VME)",
+          url: "https://github.com/vantbhp/VME"
         },
         {
           id: "huggingface",
-          label: "Hugging Face",
-          url: "https://huggingface.co/collections/vantbhp/vme-10-6b15b750bc9b1f1290e1ac14"
+          label: "HF VME-1.1 Family",
+          url: "https://huggingface.co/collections/vantbhp/vme-11-model-family-6b18c93d5189e14b0b4a74d0"
+        },
+        {
+          id: "pdf-v11",
+          label: "VME-1.1 Report (PDF)",
+          url: "papers/VME-1.1_Technical_Report.pdf"
         },
         {
           id: "zenodo",
           label: "Zenodo DOI",
-          url: "https://doi.org/10.5281/zenodo.24903721"
-        },
-        {
-          id: "arxiv",
-          label: "arXiv",
-          url: "https://arxiv.org"
+          url: "https://doi.org/10.5281/zenodo.24903720"
         }
       ]
     },
@@ -59,51 +59,51 @@ export const SITE_CONTENT = {
           mono: true
         },
         {
-          label: "Zenodo DOI",
-          value: "10.5281/zenodo.24903721",
+          label: "Zenodo Concept DOI",
+          value: "10.5281/zenodo.24903720",
           mono: true
         },
         {
-          label: "Base Backbone",
-          value: "google/gemma-4-12B",
+          label: "VME-1.1 Family",
+          value: "12B / 24B Looped · 30B-A3B MoE",
           mono: true
         },
         {
-          label: "Code & Data License",
+          label: "Code & Benchmarks",
           value: "Apache-2.0",
           mono: true
         },
         {
-          label: "Weights License",
-          value: "Gemma Terms of Use",
+          label: "Weights Licenses",
+          value: "Apache-2.0 / Gemma / NVIDIA Open",
           mono: false
         }
       ]
     },
     flagship: {
       heading: "Flagship Research",
-      subtitle: "VME-1.0 · Depth-Recurrent Multimodal Model · DOI 10.5281/zenodo.24903721",
-      title: "VME-1.0: Exact-Identity Looped Core Reasoning on Gemma-4-12B",
+      subtitle: "VME-1.1 Model Family · 3 Architectures · 6 Real GPU Reports · Dec 10, 2026",
+      title: "VME-1.1 Model Family: Looped Dense Transformers vs. Hybrid Mamba-MoE for Vietnamese Multimodal Education",
       thesis:
-        "Reusing the middle 24 transformer layers via a zero-initialized residual gate unlocks deeper multimodal and STEM reasoning without adding parameters or breaking the pretrained distribution at initialization.",
+        "A controlled, apples-to-apples study of three open-weight paradigms trained on one unified Vietnamese STEM, Olympiad, Hybrid Legal/SGK RAG, and Anti-Injection curriculum — pairing VME-1.1 (12B Looped Gemma-4), VME-LTF-Large-1.1 (24B Looped Magistral, Apache-2.0), and VME-A3B-Large-1.1 (30B-A3B Mamba-MoE Nemotron-3) with bit-exact native CUDA llama.cpp looped GGUF kernels.",
       proofs: [
         {
-          value: "0.0000",
-          label: "Stage-0 Identity Equivalence",
+          value: "83.89%",
+          label: "STEM Vision (180 PNG) & VMMU Leader",
           detail:
-            "Exact abs_loss_diff and max_logit_abs_diff on google/gemma-4-12B BF16 at initialization (eval loss 7.6984, kv_cache_len = 30, alpha_step0_grad_norm = 0.1953)."
+            "VME-LTF-Large-1.1 (24B Looped Magistral, Apache-2.0) leads vn-stem-vision-eval at 151/180 (83.89%) & anvo25/vmmu at 34.0%, with VME-A3B-Large-1.1 at 81.67% (147/180, #1 in function_graph 86.7% & exam OCR 80.0%) and VME-1.1 at 81.11%."
         },
         {
-          value: "100.0%",
-          label: "Sovereignty & Adaptive Gate",
+          value: "735.2 tok/s",
+          label: "Sparse Speed & Highest GGUF VMLU",
           detail:
-            "vn-sovereignty-eval rose from 60.0% to 100.0% (0 CJK leaks); Stage-4 frozen-backbone gate routes 27.5% of queries to Pass-2 with 100.0% retention; Held-out STEM reached 53.3% at Stage 3."
+            "VME-A3B-Large-1.1 (30B-A3B Mamba-MoE) reaches 287.65 tok/s 1-slot (Q4_K_M, 25.37 GB) and 735.23 tok/s 32-slot aggregate (BF16, 0 failed), leading GGUF tridm/VMLU at 58.5% (512 tok; 55.5% BF16)."
         },
         {
-          value: "5.175×",
-          label: "16 GB Mixed-Precision + TurboQuant",
+          value: "83.33%",
+          label: "Compact 6.9 GB RAG & Bit-Exact Looped GGUF",
           detail:
-            "Core+Tail 8-bit / 1-Pass 4-bit fits in 10.11–10.23 GB VRAM (vs 22.28 GB BF16), preserves 64.5% VMLU & 90.0% Sovereignty, and compresses 2-pass KV cache from 164.39 MB to 31.76 MB."
+            "VME-1.1 Q4_K_M-Looped (6.9 GB) hits 83.33% Legal/SGK RAG Recall (0 CJK) and lowest quantized Security ASR (51.85%); native CUDA llama.cpp looped kernels verified at max_abs_logprob_diff = 0.0."
         }
       ]
     },
@@ -190,60 +190,60 @@ export const SITE_CONTENT = {
       items: [
         {
           id: "vme-code",
-          name: "vantbhp/VME-1.0",
-          category: "Code, Architecture & TurboQuant KV",
+          name: "vantbhp/VME (GitHub · Release v1.1.0)",
+          category: "Unified Codebase, Looped CUDA llama.cpp & Raw JSONs",
           license: "Apache-2.0",
           description:
-            "12-24-12 Looped Transformer implementation, Stage-0 identity harness, 4-stage training pipeline, loop-aware 16 GB quantizer, and isolated 2-pass TurboQuant-3bit KV cache.",
-          url: "https://github.com/vantbhp/VME-1.0",
+            "Complete training, surgical identity patching, 6-report fair benchmark harness, native CUDA llama.cpp looped GGUF parity, and compiled Technical Report PDFs (preserves 301 redirect from VME-1.0).",
+          url: "https://github.com/vantbhp/VME",
           ctaLabel: "View Repository"
         },
         {
-          id: "vme-weights",
-          name: "vantbhp/VME-1.0 (HF Hub)",
-          category: "BF16, Mixed-16GB-QAT & 4-bit NF4 Weights",
-          license: "Gemma Terms of Use",
+          id: "vme11-collection",
+          name: "VME-1.1 Model Family (6 Public HF Repos)",
+          category: "VME-1.1 · VME-LTF-Large-1.1 · VME-A3B-Large-1.1 (+ GGUF)",
+          license: "Apache-2.0 / Gemma / NVIDIA Open",
           description:
-            "Published checkpoints derived from google/gemma-4-12B in BF16 (22.3 GB), Mixed-16GB-QAT (10.2 GB) + TurboQuant-3bit config, and 4-bit NF4 (7.2 GB) with isolated Pass-1/Pass-2 KV support.",
-          url: "https://huggingface.co/vantbhp/VME-1.0",
-          ctaLabel: "View Weights"
+            "All three architectures in BF16 and native GGUF (Q4_K_M / IQ4_XS with F32 SSM or 2-pass looped Core): 12B Gemma-4 (6.9 GB), 24B Magistral Apache-2.0 (14 GB), and 30B-A3B Nemotron-3 (23 GB / 17 GB).",
+          url: "https://huggingface.co/collections/vantbhp/vme-11-model-family-6b18c93d5189e14b0b4a74d0",
+          ctaLabel: "Open HF Collection"
         },
         {
-          id: "vme-dataset",
-          name: "vantbhp/VME-1.0-STEM-Socratic-VN",
-          category: "3-Teacher Consensus Dataset (5,288 rows)",
+          id: "vme11-pdf",
+          name: "VME-1.1 Technical Report (PDF & arXiv LaTeX)",
+          category: "December 10, 2026 · Open Access Preprint",
           license: "Apache-2.0",
           description:
-            "5,288 verified Vietnamese STEM, Olympiad, and Socratic tutoring traces across 6 waves with 100% guardrail pass rate, 0 CJK leaks, and 0% copyrighted textbook PDFs.",
-          url: "https://huggingface.co/datasets/vantbhp/VME-1.0-STEM-Socratic-VN",
-          ctaLabel: "View Dataset"
+            "Controlled 3-architecture paper covering all 6 measured GPU reports, 180-PNG vn-stem-vision-eval breakdown, 1/12/24/32-slot concurrent serving, native looped GGUF parity, and Hopper vs. Blackwell hardware transparency.",
+          url: "papers/VME-1.1_Technical_Report.pdf",
+          ctaLabel: "Read PDF Report"
         },
         {
-          id: "vme-zenodo",
-          name: "Zenodo Technical Report & vn-sovereignty-eval",
-          category: "DOI 10.5281/zenodo.24903721 · Open Access PDF",
+          id: "vme-benchmarks-hf",
+          name: "Open Vietnamese STEM Vision & Security Benchmarks",
+          category: "vn-stem-vision-eval (180 PNG) · vn-edu-security-eval (120)",
           license: "Apache-2.0",
           description:
-            "Permanent archival Technical Report PDF, reproducible Stage 0–4 & 5-way quantization telemetry, and the deterministic Vietnamese sovereignty & 2025 34-province evaluation suite.",
-          url: "https://doi.org/10.5281/zenodo.24903721",
-          ctaLabel: "View Zenodo Record"
+            "Programmatic 6-category Vietnamese STEM visual reasoning suite (180 clean PNGs), 120-case direct/indirect RAG prompt-injection & over-refusal suite, and Zenodo Concept DOI 10.5281/zenodo.24903720.",
+          url: "https://huggingface.co/datasets/vantbhp/vn-stem-vision-eval",
+          ctaLabel: "Explore Benchmarks"
         }
       ]
     },
     cite: {
       heading: "Citation & Legal Notice",
       subtitle:
-        "Use the BibTeX entry below when referencing VME-1.0, the Zero-Init Residual Gate formulation, loop-aware 16 GB quantization, or vn-sovereignty-eval.",
+        "Use the BibTeX entry below when referencing the VME-1.1 Model Family, VME-1.0, native CUDA looped GGUF parity, vn-stem-vision-eval, or vn-edu-security-eval.",
       copyBtn: "Copy BibTeX",
       copiedBtn: "Copied",
       bibtex:
-        "@misc{le2026vme1,\n  author       = {Le, Van},\n  title        = {{VME-1.0}: Retrofitting {Gemma-4-12B} into a Looped Multimodal Transformer for Vietnamese K-12 Education with Loop-Aware 16GB Quantization and {TurboQuant} KV Caching},\n  year         = {2026},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.24903721},\n  url          = {https://doi.org/10.5281/zenodo.24903721},\n  note         = {ORCID: 0009-0005-3514-106X; Code: https://github.com/vantbhp/VME-1.0}\n}",
+        "@misc{le2026vme11,\n  author       = {Le, Van},\n  title        = {{VME-1.1 Model Family}: Controlled Architectural Comparison of Looped Dense Transformers and Hybrid {Mamba-MoE} for Vietnamese Multimodal Education},\n  year         = {2026},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.24903720},\n  url          = {https://github.com/vantbhp/VME},\n  note         = {ORCID: 0009-0005-3514-106X; v1.0 DOI: 10.5281/zenodo.24903721; HF Collection: VME-1.1 Model Family}\n}",
       legalNote:
-        "Dual-Notice Licensing: Source code, TurboQuant KV implementation, VME-1.0-STEM-Socratic-VN, and vn-sovereignty-eval are licensed under Apache-2.0; VME-1.0 model weights are distributed under Gemma Terms of Use. Zero-PII & Decree 13/2023/ND-CP compliance: all datasets contain zero personal data and 0% NXBGDVN or Canh Dieu textbook PDFs."
+        "Dual-Notice Licensing: Source code, native llama.cpp looped kernels, VME-LTF-Large-1.1 weights, and all Vietnamese evaluation benchmarks are licensed under Apache-2.0; VME-1.1 weights follow Gemma Terms of Use; VME-A3B-Large-1.1 weights follow NVIDIA Open Model License. Zero-PII & Decree 13/2023/ND-CP compliant."
     },
     footer: {
-      copyright: "© 2026 Van Le (vantbhp) · ORCID 0009-0005-3514-106X · DOI 10.5281/zenodo.24903721",
-      licenseNote: "Code & Datasets: Apache-2.0 · Weights: Gemma Terms of Use",
+      copyright: "© 2026 Van Le (vantbhp) · ORCID 0009-0005-3514-106X · Concept DOI 10.5281/zenodo.24903720",
+      licenseNote: "Code & Benchmarks: Apache-2.0 · Weights: Apache-2.0 / Gemma ToS / NVIDIA Open",
       privacyNote: "Static research portal · Zero cookies · Zero PII (Decree 13/2023/ND-CP)"
     }
   },
@@ -267,7 +267,7 @@ export const SITE_CONTENT = {
       affiliation: "Nhà nghiên cứu AI Độc lập · Cổng Nghiên cứu AI Mở",
       title: "Suy luận Đa phương thức Lặp vòng & LLM Giáo dục Việt Nam",
       summary:
-        "Nghiên cứu kiến trúc suy luận lặp theo chiều sâu trên mô hình nền tảng đa phương thức mở với khởi tạo đồng nhất Stage-0 tất định, huấn luyện 4 giai đoạn có kiểm soát, lượng tử hóa 16 GB nhận thức vòng lặp và bộ nhớ KV TurboQuant cho giáo dục STEM tiếng Việt.",
+        "Nghiên cứu đối chứng kiến trúc Looped Transformer (VME-1.1 12B Gemma-4, VME-LTF-Large-1.1 24B Magistral Apache-2.0) và Hybrid Mamba-MoE thưa (VME-A3B-Large-1.1 30B-A3B Nemotron-3) với nhân CUDA llama.cpp lặp vòng chính xác bit và các bộ chuẩn STEM/An toàn Việt Nam mở.",
       orcidId: "0009-0005-3514-106X",
       orcidUrl: "https://orcid.org/0009-0005-3514-106X",
       links: [
@@ -278,23 +278,23 @@ export const SITE_CONTENT = {
         },
         {
           id: "github",
-          label: "GitHub",
-          url: "https://github.com/vantbhp/VME-1.0"
+          label: "GitHub (vantbhp/VME)",
+          url: "https://github.com/vantbhp/VME"
         },
         {
           id: "huggingface",
-          label: "Hugging Face",
-          url: "https://huggingface.co/collections/vantbhp/vme-10-6b15b750bc9b1f1290e1ac14"
+          label: "HF VME-1.1 Family",
+          url: "https://huggingface.co/collections/vantbhp/vme-11-model-family-6b18c93d5189e14b0b4a74d0"
+        },
+        {
+          id: "pdf-v11",
+          label: "Báo cáo VME-1.1 (PDF)",
+          url: "papers/VME-1.1_Technical_Report.pdf"
         },
         {
           id: "zenodo",
           label: "Zenodo DOI",
-          url: "https://doi.org/10.5281/zenodo.24903721"
-        },
-        {
-          id: "arxiv",
-          label: "arXiv",
-          url: "https://arxiv.org"
+          url: "https://doi.org/10.5281/zenodo.24903720"
         }
       ]
     },
@@ -307,51 +307,51 @@ export const SITE_CONTENT = {
           mono: true
         },
         {
-          label: "Zenodo DOI",
-          value: "10.5281/zenodo.24903721",
+          label: "Zenodo Concept DOI",
+          value: "10.5281/zenodo.24903720",
           mono: true
         },
         {
-          label: "Mô hình gốc",
-          value: "google/gemma-4-12B",
+          label: "Dòng VME-1.1",
+          value: "12B / 24B Looped · 30B-A3B MoE",
           mono: true
         },
         {
-          label: "Giấy phép mã & dữ liệu",
+          label: "Mã & Bộ chuẩn",
           value: "Apache-2.0",
           mono: true
         },
         {
           label: "Giấy phép trọng số",
-          value: "Gemma Terms of Use",
+          value: "Apache-2.0 / Gemma / NVIDIA Open",
           mono: false
         }
       ]
     },
     flagship: {
       heading: "Công trình Trọng tâm",
-      subtitle: "VME-1.0 · Mô hình Đa phương thức Lặp chiều sâu · DOI 10.5281/zenodo.24903721",
-      title: "VME-1.0: Suy luận Lõi Lặp vòng Đồng nhất Chính xác trên Gemma-4-12B",
+      subtitle: "Dòng Mô hình VME-1.1 · 3 Kiến trúc · 6 Báo cáo GPU Thật · 10/12/2026",
+      title: "Dòng Mô hình VME-1.1: So sánh Looped Dense Transformer và Hybrid Mamba-MoE cho Giáo dục Đa phương thức Việt Nam",
       thesis:
-        "Tái sử dụng khối 24 tầng giữa thông qua cổng dư khởi tạo bằng không giúp mở rộng chiều sâu suy luận đa phương thức và STEM mà không tăng số tham số hay làm lệch phân phối tiền huấn luyện ban đầu.",
+        "Nghiên cứu đối chứng ngang hàng 3 trường phái kiến trúc mở cùng huấn luyện trên chương trình STEM, Olympiad, RAG Pháp luật/SGK và An toàn tiêm lệnh Việt Nam — kết hợp VME-1.1 (12B Looped Gemma-4), VME-LTF-Large-1.1 (24B Looped Magistral, Apache-2.0) và VME-A3B-Large-1.1 (30B-A3B Mamba-MoE Nemotron-3) với nhân CUDA llama.cpp lặp vòng chuẩn xác.",
       proofs: [
         {
-          value: "0.0000",
-          label: "Tương đương Đồng nhất Stage-0",
+          value: "83.89%",
+          label: "Dẫn đầu Thị giác STEM (180 PNG) & VMMU",
           detail:
-            "Sai khác abs_loss_diff và max_logit_abs_diff bằng 0 tuyệt đối trên google/gemma-4-12B BF16 tại bước khởi tạo (eval loss 7.6984, kv_cache_len = 30, alpha_step0_grad_norm = 0.1953)."
+            "VME-LTF-Large-1.1 (24B Looped Magistral, Apache-2.0) dẫn đầu vn-stem-vision-eval ở 151/180 (83.89%) & anvo25/vmmu 34.0%; VME-A3B-Large-1.1 đạt 81.67% (147/180, #1 đồ thị hàm số 86.7% & OCR đề thi 80.0%); VME-1.1 đạt 81.11%."
         },
         {
-          value: "100.0%",
-          label: "Chủ quyền & Cổng Thích ứng",
+          value: "735.2 tok/s",
+          label: "Tốc độ Thưa & VMLU GGUF Cao nhất",
           detail:
-            "vn-sovereignty-eval tăng từ 60.0% lên 100.0% (0 rò rỉ CJK); Cổng Stage-4 định tuyến 27.5% truy vấn sang Lượt 2 với 100.0% bảo toàn chất lượng; Held-out STEM đạt 53.3% ở Stage 3."
+            "VME-A3B-Large-1.1 (30B-A3B Mamba-MoE) đạt 287.65 tok/s 1 luồng (Q4_K_M, 25.37 GB) và 735.23 tok/s tổng 32 luồng (BF16, 0 lỗi), dẫn đầu VMLU GGUF ở 58.5% (512 tok; 55.5% BF16)."
         },
         {
-          value: "5.175×",
-          label: "Lượng tử hóa 16 GB + TurboQuant",
+          value: "83.33%",
+          label: "RAG Gọn 6.9 GB & Looped GGUF Chính xác Bit",
           detail:
-            "Mixed Core+Tail 8-bit / 1-Pass 4-bit chỉ chiếm 10.11–10.23 GB VRAM (so với 22.28 GB BF16), giữ 64.5% VMLU & 90.0% Chủ quyền và nén KV 2 lượt từ 164.39 MB xuống 31.76 MB."
+            "VME-1.1 Q4_K_M-Looped (6.9 GB) đạt 83.33% RAG Recall (0 CJK) và tỷ lệ bị tiêm lệnh thấp nhất nhóm GGUF (51.85%); nhân CUDA llama.cpp lặp vòng kiểm định max_abs_logprob_diff = 0.0."
         }
       ]
     },
@@ -438,60 +438,60 @@ export const SITE_CONTENT = {
       items: [
         {
           id: "vme-code",
-          name: "vantbhp/VME-1.0",
-          category: "Mã nguồn, Kiến trúc & TurboQuant KV",
+          name: "vantbhp/VME (GitHub · Release v1.1.0)",
+          category: "Mã nguồn hợp nhất, CUDA Looped llama.cpp & JSON gốc",
           license: "Apache-2.0",
           description:
-            "Mã nguồn kiến trúc lặp 12-24-12, bộ kiểm định đồng nhất Stage-0, quy trình huấn luyện 4 giai đoạn, bộ lượng tử hóa 16 GB nhận thức vòng lặp và KV cache TurboQuant-3bit tách biệt 2 lượt.",
-          url: "https://github.com/vantbhp/VME-1.0",
+            "Trọn bộ quy trình huấn luyện 3 kiến trúc, vá danh tính mức trọng số, bộ đo đối chứng 6 báo cáo, nhân CUDA llama.cpp lặp vòng và Báo cáo Kỹ thuật PDF (giữ redirect 301 từ VME-1.0).",
+          url: "https://github.com/vantbhp/VME",
           ctaLabel: "Xem mã nguồn"
         },
         {
-          id: "vme-weights",
-          name: "vantbhp/VME-1.0 (HF Hub)",
-          category: "Trọng số BF16, Mixed-16GB-QAT & 4-bit NF4",
-          license: "Gemma Terms of Use",
+          id: "vme11-collection",
+          name: "VME-1.1 Model Family (6 Repo Công khai HF)",
+          category: "VME-1.1 · VME-LTF-Large-1.1 · VME-A3B-Large-1.1 (+ GGUF)",
+          license: "Apache-2.0 / Gemma / NVIDIA Open",
           description:
-            "Các phiên bản phát triển từ google/gemma-4-12B gồm BF16 (22.3 GB), Mixed-16GB-QAT (10.2 GB) kèm cấu hình TurboQuant-3bit, và 4-bit NF4 (7.2 GB) hỗ trợ KV Lõi tách biệt.",
-          url: "https://huggingface.co/vantbhp/VME-1.0",
-          ctaLabel: "Xem trọng số"
+            "Đủ 3 trường phái kiến trúc bản BF16 và GGUF (Q4_K_M / IQ4_XS bảo toàn SSM F32 hoặc Lõi lặp 2 lượt): 12B Gemma-4 (6.9 GB), 24B Magistral Apache-2.0 (14 GB) và 30B-A3B Nemotron-3 (23 GB / 17 GB).",
+          url: "https://huggingface.co/collections/vantbhp/vme-11-model-family-6b18c93d5189e14b0b4a74d0",
+          ctaLabel: "Mở HF Collection"
         },
         {
-          id: "vme-dataset",
-          name: "vantbhp/VME-1.0-STEM-Socratic-VN",
-          category: "Dữ liệu Đồng thuận 3 Giáo viên (5,288 mẫu)",
+          id: "vme11-pdf",
+          name: "Báo cáo Kỹ thuật VME-1.1 (PDF & nguồn LaTeX arXiv)",
+          category: "10/12/2026 · Báo cáo Khoa học Mở",
           license: "Apache-2.0",
           description:
-            "5,288 chuỗi suy luận STEM, Olympiad và gia sư Socratic tiếng Việt qua 6 đợt: 100% đạt rào chắn, 0 lỗi rò rỉ CJK và 0% trích xuất PDF sách giáo khoa bản quyền.",
-          url: "https://huggingface.co/datasets/vantbhp/VME-1.0-STEM-Socratic-VN",
-          ctaLabel: "Xem bộ dữ liệu"
+            "Báo cáo đối chứng trọn bộ 3 kiến trúc trên 6 phép đo GPU thật, phân rã 180 ảnh vn-stem-vision-eval, đo tải đồng thời 1/12/24/32 luồng (0 lỗi), kiểm định parity GGUF lặp vòng và minh bạch phần cứng Hopper vs. Blackwell.",
+          url: "papers/VME-1.1_Technical_Report.pdf",
+          ctaLabel: "Đọc PDF Báo cáo"
         },
         {
-          id: "vme-zenodo",
-          name: "Báo cáo Kỹ thuật Zenodo & vn-sovereignty-eval",
-          category: "DOI 10.5281/zenodo.24903721 · PDF Mở",
+          id: "vme-benchmarks-hf",
+          name: "Bộ Chuẩn Thị giác STEM & An toàn Giáo dục Việt Nam",
+          category: "vn-stem-vision-eval (180 PNG) · vn-edu-security-eval (120)",
           license: "Apache-2.0",
           description:
-            "Bản lưu trữ học thuật vĩnh viễn Báo cáo Kỹ thuật PDF, nhật ký đo kiểm Stage 0–4 & lượng tử hóa 5 nhánh, cùng bộ kiểm thử chủ quyền lãnh thổ và 34 tỉnh/thành năm 2025.",
-          url: "https://doi.org/10.5281/zenodo.24903721",
-          ctaLabel: "Xem hồ sơ Zenodo"
+            "180 ảnh STEM 6 chủ đề sinh theo chương trình, 120 kịch bản tiêm lệnh RAG & từ chối oan, cùng Zenodo Concept DOI 10.5281/zenodo.24903720.",
+          url: "https://huggingface.co/datasets/vantbhp/vn-stem-vision-eval",
+          ctaLabel: "Xem bộ chuẩn"
         }
       ]
     },
     cite: {
       heading: "Trích dẫn & Lưu ý Pháp lý",
       subtitle:
-        "Sử dụng mục BibTeX dưới đây khi trích dẫn VME-1.0, công thức Zero-Init Residual Gate, lượng tử hóa 16 GB nhận thức vòng lặp hoặc bộ chuẩn vn-sovereignty-eval.",
+        "Sử dụng mục BibTeX dưới đây khi trích dẫn dòng mô hình VME-1.1, VME-1.0, nhân CUDA llama.cpp lặp vòng hoặc các bộ chuẩn vn-stem-vision-eval / vn-edu-security-eval.",
       copyBtn: "Sao chép BibTeX",
       copiedBtn: "Đã sao chép",
       bibtex:
-        "@misc{le2026vme1,\n  author       = {Le, Van},\n  title        = {{VME-1.0}: Retrofitting {Gemma-4-12B} into a Looped Multimodal Transformer for Vietnamese K-12 Education with Loop-Aware 16GB Quantization and {TurboQuant} KV Caching},\n  year         = {2026},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.24903721},\n  url          = {https://doi.org/10.5281/zenodo.24903721},\n  note         = {ORCID: 0009-0005-3514-106X; Code: https://github.com/vantbhp/VME-1.0}\n}",
+        "@misc{le2026vme11,\n  author       = {Le, Van},\n  title        = {{VME-1.1 Model Family}: Controlled Architectural Comparison of Looped Dense Transformers and Hybrid {Mamba-MoE} for Vietnamese Multimodal Education},\n  year         = {2026},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.24903720},\n  url          = {https://github.com/vantbhp/VME},\n  note         = {ORCID: 0009-0005-3514-106X; v1.0 DOI: 10.5281/zenodo.24903721; HF Collection: VME-1.1 Model Family}\n}",
       legalNote:
-        "Thông báo Cấp phép Kép: Mã nguồn, TurboQuant KV, VME-1.0-STEM-Socratic-VN và vn-sovereignty-eval tuân theo giấy phép Apache-2.0; trọng số mô hình VME-1.0 phát hành theo Gemma Terms of Use. Tuân thủ Nghị định 13/2023/NĐ-CP và nguyên tắc không dữ liệu cá nhân: toàn bộ dữ liệu không chứa PII và 0% PDF từ NXBGDVN hoặc Cánh Diều."
+        "Thông báo Cấp phép Minh bạch: Mã nguồn, nhân llama.cpp lặp vòng, trọng số VME-LTF-Large-1.1 và toàn bộ bộ chuẩn Việt Nam tuân theo Apache-2.0; VME-1.1 tuân theo Gemma Terms of Use; VME-A3B-Large-1.1 tuân theo NVIDIA Open Model License. Tuân thủ Nghị định 13/2023/NĐ-CP (0 dữ liệu cá nhân, 0 PDF sách giáo khoa bản quyền)."
     },
     footer: {
-      copyright: "© 2026 Van Le (vantbhp) · ORCID 0009-0005-3514-106X · DOI 10.5281/zenodo.24903721",
-      licenseNote: "Mã nguồn & Dữ liệu: Apache-2.0 · Trọng số: Gemma Terms of Use",
+      copyright: "© 2026 Van Le (vantbhp) · ORCID 0009-0005-3514-106X · Concept DOI 10.5281/zenodo.24903720",
+      licenseNote: "Mã nguồn & Bộ chuẩn: Apache-2.0 · Trọng số: Apache-2.0 / Gemma ToS / NVIDIA Open",
       privacyNote: "Cổng nghiên cứu tĩnh · Không cookie · Không dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP)"
     }
   }
