@@ -50,8 +50,8 @@ export const SITE_CONTENT = {
         },
         {
           id: "pdf-qvan",
-          label: "QVăn-30B PDF",
-          url: "papers/QVan-30B_Technical_Report.pdf"
+          label: "QVăn-30B (arXiv:2612.20962)",
+          url: "https://arxiv.org/abs/2612.20962"
         },
         {
           id: "dialogue-live",
@@ -250,13 +250,13 @@ export const SITE_CONTENT = {
         },
         {
           id: "qvan30b-pdf",
-          name: "QVăn-30B Technical Report (Zenodo DOI & PDF)",
-          category: "DOI 10.5281/zenodo.25051344 · 5-Axis Eval + 4-Model Triton + Audit",
+          name: "QVăn-30B Technical Report (arXiv:2612.20962 · Zenodo DOI)",
+          category: "arXiv:2612.20962 [cs.CL] · DOI 10.5281/zenodo.25051344 · 5-Axis + Triton + Audit",
           license: "CC-BY-NC-SA-4.0",
           description:
-            "Complete Zenodo-archived scientific report (Concept DOI 10.5281/zenodo.25051343) covering 3-stage H100 DDP training, 12K Unicode-verified <think> distillation, 5-axis held-out evaluation, 2D Kronecker Fused Triton TurboQuant across 4 models, and transparent v1.0 linguistic/ASR error analysis.",
-          url: "https://doi.org/10.5281/zenodo.25051344",
-          ctaLabel: "Open Zenodo Record"
+            "Official arXiv preprint (arXiv:2612.20962) and Zenodo archival snapshot (DOI 10.5281/zenodo.25051344, Concept DOI 10.5281/zenodo.25051343) covering 3-stage H100 DDP training, 12K Unicode-verified <think> distillation, 5-axis held-out evaluation, 2D Kronecker Fused Triton TurboQuant across 4 models, and transparent v1.0 error analysis.",
+          url: "https://arxiv.org/abs/2612.20962",
+          ctaLabel: "Read on arXiv"
         },
         {
           id: "vme-qvan-dialogue",
@@ -348,8 +348,8 @@ export const SITE_CONTENT = {
         },
         {
           id: "pdf-qvan",
-          label: "Báo cáo QVăn-30B (PDF)",
-          url: "papers/QVan-30B_Technical_Report.pdf"
+          label: "QVăn-30B (arXiv:2612.20962)",
+          url: "https://arxiv.org/abs/2612.20962"
         },
         {
           id: "dialogue-live",
@@ -548,13 +548,13 @@ export const SITE_CONTENT = {
         },
         {
           id: "qvan30b-pdf",
-          name: "Báo cáo Khoa học QVăn-30B (Zenodo DOI & PDF)",
-          category: "DOI 10.5281/zenodo.25051344 · Eval 5 trục + Triton 4 model + Đối chứng",
+          name: "Báo cáo Khoa học QVăn-30B (arXiv:2612.20962 · Zenodo DOI)",
+          category: "arXiv:2612.20962 [cs.CL] · DOI 10.5281/zenodo.25051344 · 5 trục + Triton",
           license: "CC-BY-NC-SA-4.0",
           description:
-            "Báo cáo học thuật lưu trữ chính thức trên Zenodo (Concept DOI 10.5281/zenodo.25051343) trình bày 3 giai đoạn huấn luyện H100 DDP, 12K mẫu chưng cất <think> chuẩn Unicode, kết quả 5 trục held-out, nhân Fused Triton TurboQuant 4 model và phân tích lỗi minh bạch cho bản v1.1.",
-          url: "https://doi.org/10.5281/zenodo.25051344",
-          ctaLabel: "Mở Zenodo DOI"
+            "Bài báo chính thức trên arXiv (arXiv:2612.20962) và lưu trữ Zenodo (DOI 10.5281/zenodo.25051344, Concept DOI 10.5281/zenodo.25051343) trình bày 3 giai đoạn huấn luyện H100 DDP, 12K mẫu chưng cất <think> chuẩn Unicode, kết quả 5 trục held-out, nhân Fused Triton TurboQuant 4 model và phân tích lỗi minh bạch cho bản v1.1.",
+          url: "https://arxiv.org/abs/2612.20962",
+          ctaLabel: "Đọc trên arXiv"
         },
         {
           id: "vme-qvan-dialogue",
